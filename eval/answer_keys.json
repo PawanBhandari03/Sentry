@@ -1,0 +1,382 @@
+{
+ "p01.jpg": {
+  "subject": "History (textbook, printed, tilted)",
+  "turns": [
+   {
+    "q": "In which year did the Jats rebel under Gokul Jat?",
+    "must_contain_any": [
+     "1669"
+    ],
+    "page_only": true
+   },
+   {
+    "q": "Which Italian traveller is mentioned in the 'Don't Miss Out' box?",
+    "must_contain_any": [
+     "manucci"
+    ],
+    "page_only": true
+   }
+  ]
+ },
+ "p02.jpg": {
+  "subject": "Social science (diagram: policy cycle)",
+  "turns": [
+   {
+    "q": "In the policy cycle figure, which stage comes right after Policy Formulation?",
+    "must_contain_any": [
+     "adoption"
+    ],
+    "page_only": true
+   },
+   {
+    "q": "Which education policy is given as an example, and when was the previous one introduced?",
+    "must_contain_any": [
+     "1986"
+    ],
+    "page_only": false
+   }
+  ]
+ },
+ "p03.jpg": {
+  "subject": "Maths (textbook, formulas + map image)",
+  "turns": [
+   {
+    "q": "What formula for the volume of a sphere is written on this page?",
+    "must_contain_any": [
+     "4/3",
+     "4⁄3",
+     "(4/3)",
+     "\\frac{4}{3}"
+    ],
+    "page_only": false
+   },
+   {
+    "q": "What is the main defect of the rectangular map projection?",
+    "must_contain_any": [
+     "distortion"
+    ],
+    "page_only": true
+   }
+  ]
+ },
+ "p04.jpg": {
+  "subject": "Economics (textbook, line graph)",
+  "turns": [
+   {
+    "q": "How many companies does the BSE SENSEX track?",
+    "must_contain_any": [
+     "30 large",
+     "30 companies",
+     "30 financially",
+     "thirty",
+     "top 30",
+     "30 of"
+    ],
+    "page_only": false
+   },
+   {
+    "q": "According to the text, which kind of investors are shares suitable for?",
+    "must_contain_any": [
+     "long term",
+     "long-term",
+     "greater risk",
+     "higher returns"
+    ],
+    "page_only": true
+   }
+  ]
+ },
+ "p05.jpg": {
+  "subject": "Maths (handwritten solution, blue ink)",
+  "turns": [
+   {
+    "q": "What final cost of the canvas does the student write in the notebook?",
+    "must_contain_any": [
+     "137280",
+     "1,37,280",
+     "137,280"
+    ],
+    "page_only": true
+   },
+   {
+    "q": "In Sol 3, what ratio of CSA of cylinder to CSA of cone is given?",
+    "must_contain_any": [
+     "8/5",
+     "8:5",
+     "8 / 5",
+     "\\frac{8}{5}"
+    ],
+    "page_only": true
+   }
+  ]
+ },
+ "p06.jpg": {
+  "subject": "English (handwritten answers, cursive)",
+  "turns": [
+   {
+    "q": "Which metaphor does Q.1 ask about?",
+    "must_contain_any": [
+     "brushstrokes of seeds",
+     "brushstroke"
+    ],
+    "page_only": true
+   },
+   {
+    "q": "Which imagery words does the student list in the answer to Q.3?",
+    "must_contain_any": [
+     "palette",
+     "canvas",
+     "blossom"
+    ],
+    "page_only": true
+   }
+  ]
+ },
+ "p07.jpg": {
+  "subject": "Maths (handwritten solution, corn cob)",
+  "turns": [
+   {
+    "q": "What slant height l does the student find?",
+    "must_contain_any": [
+     "20.11"
+    ],
+    "page_only": true
+   },
+   {
+    "q": "How many grains does the student get at the end?",
+    "must_contain_any": [
+     "531"
+    ],
+    "page_only": true
+   }
+  ]
+ },
+ "p08.jpg": {
+  "subject": "Science (printed exam paper, top cropped for privacy)",
+  "turns": [
+   {
+    "q": "What is the answer to MCQ 1 - the tissue that connects muscles to bones?",
+    "must_contain_any": [
+     "tendon"
+    ],
+    "page_only": false
+   },
+   {
+    "q": "In question 3, which disease is NOT sexually transmitted?",
+    "must_contain_any": [
+     "hepatitis"
+    ],
+    "page_only": false
+   }
+  ]
+ },
+ "p09.jpg": {
+  "subject": "History (chapter opening, highlighted text)",
+  "turns": [
+   {
+    "q": "Which years does Chapter 3 cover?",
+    "must_contain_any": [
+     "1000-1700",
+     "1000–1700",
+     "1000 ce",
+     "1000 to 1700",
+     "1000 and 1700"
+    ],
+    "page_only": true
+   },
+   {
+    "q": "How does the page define resilience?",
+    "must_contain_any": [
+     "survive and adapt",
+     "capacity to survive",
+     "adapt in challenging",
+     "survive"
+    ],
+    "page_only": true
+   }
+  ]
+ },
+ "p10.jpg": {
+  "subject": "English (contents page, strongly tilted, handwriting)",
+  "turns": [
+   {
+    "q": "What is the title of lesson 4 in the contents?",
+    "must_contain_any": [
+     "vitamin"
+    ],
+    "page_only": true
+   },
+   {
+    "q": "What words did someone write by hand on the contents page?",
+    "must_contain_any": [
+     "mid-term",
+     "mid term",
+     "midterm",
+     "syllabus"
+    ],
+    "page_only": true
+   }
+  ]
+ },
+ "p11.jpg": {
+  "subject": "Social science (infographic + text, tilted)",
+  "turns": [
+   {
+    "q": "In Fig. 4.7, which level hosts the national games?",
+    "must_contain_any": [
+     "state government"
+    ],
+    "page_only": true
+   },
+   {
+    "q": "What is the role of Citizens in the figure?",
+    "must_contain_any": [
+     "feedback",
+     "encourage"
+    ],
+    "page_only": true
+   }
+  ]
+ },
+ "p12.jpg": {
+  "subject": "Social science (blurry infographic)",
+  "turns": [
+   {
+    "q": "Which policy is used as the example in the infographic?",
+    "must_contain_any": [
+     "national health policy"
+    ],
+    "page_only": true
+   },
+   {
+    "q": "Which scheme is listed first under Schemes?",
+    "must_contain_any": [
+     "ayushman"
+    ],
+    "page_only": true
+   }
+  ]
+ },
+ "p13.jpg": {
+  "subject": "Hindi (printed essay page, finger in frame)",
+  "turns": [
+   {
+    "q": "Which leader does the author describe as the 'tejasvi purush' on this page?",
+    "must_contain_any": [
+     "लाजपत",
+     "lajpat"
+    ],
+    "page_only": true
+   },
+   {
+    "q": "What did the author say stayed on his forehead wherever he went abroad?",
+    "must_contain_any": [
+     "गुलामी",
+     "slavery",
+     "enslave",
+     "shame",
+     "कलंक",
+     "लज्जा",
+     "subjugation",
+     "colonial",
+     "servitude",
+     "stain"
+    ],
+    "page_only": true
+   }
+  ]
+ },
+ "p14.jpg": {
+  "subject": "Hindi (printed MCQ questions, tilted)",
+  "turns": [
+   {
+    "q": "What is option (ग) of question 1?",
+    "must_contain_any": [
+     "स्वाधीनता का भय",
+     "fear of independence",
+     "fear of freedom"
+    ],
+    "page_only": true
+   },
+   {
+    "q": "What does option (ग) of question 4 say?",
+    "must_contain_any": [
+     "1857"
+    ],
+    "page_only": true
+   }
+  ]
+ },
+ "p15.jpg": {
+  "subject": "Hindi (word list, small print, dim)",
+  "turns": [
+   {
+    "q": "What is the meaning given for the word 'भृगुपति'?",
+    "must_contain_any": [
+     "भृगुकुल के स्वामी",
+     "lord of the bhrigu",
+     "bhrigu"
+    ],
+    "page_only": true
+   },
+   {
+    "q": "What is the meaning given for the word 'लोचन'?",
+    "must_contain_any": [
+     "आँख",
+     "आंख",
+     "eye"
+    ],
+    "page_only": true
+   }
+  ]
+ },
+ "p16.jpg": {
+  "subject": "Hindi (play dialogue, rotated, dense)",
+  "turns": [
+   {
+    "q": "Which musical instrument is Ramswaroop asking to be brought?",
+    "must_contain_any": [
+     "हारमोनियम",
+     "harmonium"
+    ],
+    "page_only": true
+   },
+   {
+    "q": "Name the speakers in this dialogue.",
+    "must_contain_any": [
+     "रामस्वरूप",
+     "ramswaroop",
+     "ram swaroop",
+     "ramaswaroop",
+     "प्रेमा",
+     "prema"
+    ],
+    "page_only": true
+   }
+  ]
+ },
+ "p17.jpg": {
+  "subject": "Hindi (interview, illustration, finger in frame)",
+  "turns": [
+   {
+    "q": "Which singer is being interviewed on this page?",
+    "must_contain_any": [
+     "लता",
+     "lata"
+    ],
+    "page_only": true
+   },
+   {
+    "q": "What does she say was the biggest inspiration she took from her father?",
+    "must_contain_any": [
+     "स्वाभिमान",
+     "self-respect",
+     "self respect",
+     "pride",
+     "dignity"
+    ],
+    "page_only": true
+   }
+  ]
+ }
+}
