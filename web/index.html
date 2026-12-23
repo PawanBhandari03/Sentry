@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SnapSensei: every pixel is a token</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>SnapSensei</a>
+    <nav>
+      <a href="#learned">What we learned</a><a href="#results">Results</a><a href="#how">How it works</a>
+      <a class="btn small" href="/app">Open the tutor &rarr;</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div>
+      <div class="eyebrow">DEV &times; Sentry Agent Tracing Challenge</div>
+      <h1>A photo of your homework costs <em><span id="h-count">1,102</span> tokens</em> before you ask a thing.</h1>
+      <p class="lead">SnapSensei is a tutor that reads photos of textbook pages and notebooks. We traced every model call and tool call with Sentry to see where the photo&rsquo;s cost really goes, then fixed it.</p>
+      <div class="cta"><a class="btn" href="/app">Try the tutor &rarr;</a><a class="btn ghost" href="#learned">What the traces showed</a></div>
+    </div>
+    <div class="stage" aria-label="A page being converted into image tokens">
+      <canvas id="px" width="760" height="560"></canvas>
+      <div class="bar">
+        <div class="counter"><span id="count">1,102</span><small>image tokens</small></div>
+        <div class="seg" role="group" aria-label="Media resolution">
+          <button id="b-def" class="on">default</button><button id="b-low">LOW</button>
+        </div>
+      </div>
+      <div class="cap">Measured on <span class="mono">gemini-3.5-flash-lite</span>. A real phone photo of a page costs 1,102 image tokens by default and 266 at LOW. Each tile here stands for about one token.</div>
+    </div>
+  </main>
+
+  <section id="learned">
+    <div class="eyebrow">What the traces showed</div>
+    <h2>Three things nobody told us about images</h2>
+    <p class="sub">We started by measuring, not guessing. These come from real calls, read straight from the token counts in Sentry.</p>
+    <div class="learn">
+      <article><div class="n">1</div><h3>Shrinking the photo does nothing</h3>
+        <p>We expected a smaller picture to be cheaper. It isn&rsquo;t. The model resizes it to a fixed grid first.</p>
+        <div class="fig">4000&times;3000 &rarr; 1,064<br>1536&times;1152 &rarr; 1,064<br>768&times;576 &rarr; 1,064</div></article>
+      <article><div class="n">2</div><h3>One setting cuts it by 4&times;</h3>
+        <p><span class="mono">media_resolution = LOW</span> shrinks the same page to a quarter of the tokens. The catch: tiny handwriting may blur, so we test accuracy too.</p>
+        <div class="fig">default &rarr; 1,064<br>LOW &rarr; 266 (&minus;75%)</div></article>
+      <article><div class="n">3</div><h3>The photo is billed on every turn</h3>
+        <p>In the naive version the photo rides along with each message, so a 5-question chat pays for it five times. The fixed version reads it once and keeps notes.</p>
+        <div class="fig">naive: photo &times; every turn<br>fixed: photo &times; 1</div></article>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="eyebrow">Before and after</div>
+    <h2>Same photos, same questions, two versions</h2>
+    <p class="sub">Every number below is computed from the evaluation run, not typed in by hand.</p>
+    <div id="cmp"><div class="empty">Loading results&hellip;</div></div>
+  </section>
+
+  <section id="how">
+    <div class="eyebrow">How it works</div>
+    <h2>A small agent, fully visible in Sentry</h2>
+    <p class="sub">The student asks. The agent decides which tools to call. Each step becomes a span in Sentry, with tokens, time and cost attached.</p>
+    <div class="flow">
+      <div class="box"><h4>Student</h4><p>Uploads a photo of a page and chats about it.</p></div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><h4>Agent loop</h4><p>Gemini decides the next step and calls tools until it can answer.</p>
+        <div class="tools">
+          <div>read_page <span>looks at the photo</span></div><div>make_quiz <span>writes questions</span></div>
+          <div>grade_answer <span>checks answers</span></div><div>save_progress <span>remembers topics</span></div>
+        </div></div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><h4>Sentry</h4><p>Agent Tracing records every run.</p>
+        <div class="spans"><div><i style="background:#17150F"></i>invoke_agent</div><div><i style="background:#E2431D"></i>chat (model call)</div><div><i style="background:#8d8571"></i>execute_tool</div><div><i style="background:#2E7D5B"></i>conversation</div></div></div>
+    </div>
+  </section>
+
+  <section style="text-align:center">
+    <h2 style="margin:0 auto 18px">See the tokens move, live</h2>
+    <p class="sub" style="margin:0 auto 26px">Upload any page, flip between the naive and the fixed version, and watch the dashboard.</p>
+    <a class="btn" href="/app">Open the tutor &rarr;</a>
+  </section>
+
+  <footer><span>SnapSensei &middot; built for the DEV &times; Sentry Agent Tracing Challenge</span><span>Python &middot; Gemini &middot; Sentry Agent Tracing</span></footer>
+</div>
+<script src="/static/landing.js"></script>
+</body>
+</html>
