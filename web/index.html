@@ -45,11 +45,11 @@
       <article><div class="n">1</div><h3>Shrinking the photo does nothing</h3>
         <p>We expected a smaller picture to be cheaper. It isn&rsquo;t. The model resizes it to a fixed grid first.</p>
         <div class="fig">4000&times;3000 &rarr; 1,064<br>1536&times;1152 &rarr; 1,064<br>768&times;576 &rarr; 1,064</div></article>
-      <article><div class="n">2</div><h3>One setting cuts it by 4&times;</h3>
-        <p><span class="mono">media_resolution = LOW</span> shrinks the same page to a quarter of the tokens. The catch: tiny handwriting may blur, so we test accuracy too.</p>
-        <div class="fig">default &rarr; 1,064<br>LOW &rarr; 266 (&minus;75%)</div></article>
+      <article><div class="n">2</div><h3>The cheap setting has a catch</h3>
+        <p><span class="mono">media_resolution = LOW</span> cuts a photo to a quarter of the tokens. But reading a whole page at LOW missed a small side box in half of the tries, so the final version reads once at full quality.</p>
+        <div class="fig">default &rarr; 1,102 &middot; side box read 8/8<br>LOW &rarr; 266 &middot; side box read 4/8</div></article>
       <article><div class="n">3</div><h3>The photo is billed on every turn</h3>
-        <p>In the naive version the photo rides along with each message, so a 5-question chat pays for it five times. The fixed version reads it once and keeps notes.</p>
+        <p>In the naive version the photo rides along with every model call, so a 5-question chat pays for it many times. The final version reads it once and keeps notes.</p>
         <div class="fig">naive: photo &times; every turn<br>fixed: photo &times; 1</div></article>
     </div>
   </section>

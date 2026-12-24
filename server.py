@@ -14,7 +14,7 @@ from snapsensei.agent import V1, V4, Session, SnapSensei, init_sentry
 
 ROOT = Path(__file__).parent
 WEB = ROOT / "web"
-RESULTS = ROOT / "runs" / "results.json"
+RESULTS = ROOT / "runs" / "final.json"  # final eval (all versions, repeated runs)
 VERSIONS = {"v1": V1, "v2": V4}  # "v2" in the UI = final optimized agent (v4-final)
 SESSIONS: dict[str, Session] = {}
 MAX_BYTES = 25 * 1024 * 1024
@@ -87,7 +87,7 @@ def chat(body: ChatIn):
 
 @app.get("/api/summary")
 def summary():
-    """Aggregates of the real evaluation run (runs/results.json). Empty until the run exists."""
+    """Per-run averages of the final evaluation (runs/final.json). Empty until the run exists."""
     if not RESULTS.exists():
         return {"ready": False}
     rows = json.loads(RESULTS.read_text(encoding="utf-8"))
@@ -95,14 +95,15 @@ def summary():
     for v in sorted({r["version"] for r in rows}):
         rs = [r for r in rows if r["version"] == v]
         n = len(rs)
+        reps = len({r["rep"] for r in rs}) or 1   # totals are per run (averaged over repeats)
         out[v] = {
-            "turns": n, "photos": len({r["photo"] for r in rs}),
+            "turns": n // reps, "photos": len({r["photo"] for r in rs}), "runs": reps,
             "accuracy": sum(r["correct"] for r in rs) / n,
-            "input_tokens": sum(r["input_tokens"] for r in rs),
-            "image_tokens": sum(r["image_tokens"] for r in rs),
-            "output_tokens": sum(r["output_tokens"] for r in rs),
-            "seconds": round(sum(r["seconds"] for r in rs), 1),
-            "model_calls": sum(r["model_calls"] for r in rs),
+            "input_tokens": round(sum(r["input_tokens"] for r in rs) / reps),
+            "image_tokens": round(sum(r["image_tokens"] for r in rs) / reps),
+            "output_tokens": round(sum(r["output_tokens"] for r in rs) / reps),
+            "seconds": round(sum(r["seconds"] for r in rs) / reps, 1),
+            "model_calls": round(sum(r["model_calls"] for r in rs) / reps),
             "errors": sum(bool(r["error"]) for r in rs),
         }
     return {"ready": True, "versions": out}
