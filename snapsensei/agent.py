@@ -326,8 +326,10 @@ class SnapSensei:
                 [{"role": "assistant", "parts": [{"type": "text", "content": answer}]}]))
             span.set_attribute("gen_ai.usage.input_tokens", stats.input_tokens)
             span.set_attribute("gen_ai.usage.output_tokens", stats.output_tokens)
-            span.set_attribute("snapsensei.image_tokens", stats.image_tokens)
-            span.set_attribute("snapsensei.text_input_tokens", stats.input_tokens - stats.image_tokens)
+            # No "token" in these names: Sentry's default data scrubber treats any key containing
+            # "token" as a secret and drops it (the first runs lost both fields this way).
+            span.set_attribute("snapsensei.photo_input", stats.image_tokens)
+            span.set_attribute("snapsensei.text_input", stats.input_tokens - stats.image_tokens)
             span.set_attribute("snapsensei.model_calls", stats.model_calls)
             span.set_attribute("snapsensei.tool_calls", stats.tool_calls)
         return answer, stats

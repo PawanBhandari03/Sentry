@@ -24,7 +24,7 @@ The configs are in `snapsensei/agent.py`.
 - Each student question is one `gen_ai.invoke_agent` span, started on a new trace (`sentry_sdk.new_trace()`).
 - Each tool is a `gen_ai.execute_tool` span (`read_page`, `make_quiz`, `grade_answer`, `save_progress`).
 - `set_conversation_id(...)` groups a whole homework session in Sentry's **Conversations** view.
-- Custom attributes: `snapsensei.config`, `snapsensei.media_resolution`, `snapsensei.image_tokens`, `snapsensei.text_input_tokens`, `snapsensei.turn_index`.
+- Custom attributes: `snapsensei.config`, `snapsensei.media_resolution`, `snapsensei.photo_input` and `snapsensei.text_input` (photo and text input tokens), `snapsensei.model_calls`, `snapsensei.turn_index`. These names avoid the word "token" on purpose: Sentry's default data scrubber drops any attribute whose key contains it.
 - Image parts appear in Sentry as `[redacted content of type "image/jpeg"]`.
 
 ## Run it
