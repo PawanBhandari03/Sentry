@@ -91,6 +91,9 @@ def summary():
     if not RESULTS.exists():
         return {"ready": False}
     rows = json.loads(RESULTS.read_text(encoding="utf-8"))
+    # Compare like with like: leave out any photo whose run failed (e.g. quota) in any version.
+    failed = {r["photo"] for r in rows if r.get("error")}
+    rows = [r for r in rows if r["photo"] not in failed]
     out = {}
     for v in sorted({r["version"] for r in rows}):
         rs = [r for r in rows if r["version"] == v]
