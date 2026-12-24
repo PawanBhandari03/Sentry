@@ -39,15 +39,37 @@ def correct(answer: str, turn: dict) -> bool:
     return any(s.lower() in a for s in turn.get("must_contain_any", []))
 
 
-def run(versions: list[Config], only: str | None, repeat: int, append: bool = False):
+def save(rows):
+    OUT.mkdir(exist_ok=True)
+    (OUT / RESULTS).write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+    if rows:
+        with open(OUT / RESULTS.replace(".json", ".csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for r in rows for k in r)), restval="")
+            w.writeheader()
+            w.writerows(rows)
+
+
+def run(versions: list[Config], only: str | None, repeat: int, append: bool = False, resume: bool = False):
     keys = json.loads(KEYS.read_text(encoding="utf-8"))
     rows = []
+    if resume and (OUT / RESULTS).exists():  # keep finished conversations, redo unfinished ones
+        old = json.loads((OUT / RESULTS).read_text(encoding="utf-8"))
+        n_turns = {p: len(v["turns"]) for p, v in keys.items()}
+        cnt = {}
+        for r in old:
+            cnt[(r["photo"], r["version"], r["rep"])] = cnt.get((r["photo"], r["version"], r["rep"]), 0) + 1
+        done_convs = {k for k, c in cnt.items() if c == n_turns.get(k[0])}
+        rows = [r for r in old if (r["photo"], r["version"], r["rep"]) in done_convs]
+        print(f"resume: {len(done_convs)} finished conversations kept", flush=True)
+    finished = {(r["photo"], r["version"], r["rep"]) for r in rows}
     for photo, spec in keys.items():
         if only and photo != only:
             continue
         data = (PHOTOS / photo).read_bytes()
         for cfg in versions:
             for rep in range(repeat):
+                if (photo, cfg.name, rep) in finished:
+                    continue
                 s = Session(cfg=cfg, image=data, user_id=f"eval_{cfg.name}")
                 s.mime = "image/png" if photo.lower().endswith(".png") else "image/jpeg"
                 agent = SnapSensei(cfg)
@@ -75,17 +97,13 @@ def run(versions: list[Config], only: str | None, repeat: int, append: bool = Fa
                     print(f"{photo:34} {cfg.name:13} t{i} ok={ok!s:5} in={row['input_tokens']:6} "
                           f"img={row['image_tokens']:5} {row['seconds']:5.1f}s {err}", flush=True)
                     time.sleep(1)
+                save(rows)  # after every finished conversation
     OUT.mkdir(exist_ok=True)
     if append and (OUT / RESULTS).exists():  # keep other versions' rows, replace these versions
         done = {(r["version"], r["photo"]) for r in rows}  # replace only the (version, photo) pairs just run
         old = json.loads((OUT / RESULTS).read_text(encoding="utf-8"))
         rows = [r for r in old if (r["version"], r["photo"]) not in done] + rows
-    (OUT / RESULTS).write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
-    if rows:
-        with open(OUT / RESULTS.replace(".json", ".csv"), "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for r in rows for k in r)), restval="")
-            w.writeheader()
-            w.writerows(rows)
+    save(rows)
     summarize(rows)
     sentry_sdk.flush(timeout=30)
 
@@ -121,15 +139,19 @@ if __name__ == "__main__":
     ap.add_argument("--rescore", action="store_true")
     ap.add_argument("--out", help="results file name in runs/, e.g. final.json")
     ap.add_argument("--append", action="store_true", help="keep rows of versions not being run")
+    ap.add_argument("--resume", action="store_true", help="skip conversations already finished in --out")
+    ap.add_argument("--keys", help="answer keys file, default eval/answer_keys.json")
     ap.add_argument("--versions", default="v1,v2")
     ap.add_argument("--only")
     ap.add_argument("--repeat", type=int, default=1)
     a = ap.parse_args()
     if a.out:
         RESULTS = a.out
+    if a.keys:
+        KEYS = ROOT / a.keys
     if a.rescore:
         rescore()
         raise SystemExit
     cfgs = {"v1": V1, "v1low": V1_LOW, "v2": V2, "v3": V3, "v4": V4}
     init_sentry(environment="eval")
-    run([cfgs[v] for v in a.versions.split(",")], a.only, a.repeat, a.append)
+    run([cfgs[v] for v in a.versions.split(",")], a.only, a.repeat, a.append, a.resume)
