@@ -128,7 +128,8 @@ class SnapSensei:
     def __init__(self, cfg: Config = V1, model: str = MODEL):
         self.cfg = cfg
         self.model = model
-        self.client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+        self.client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+                                   http_options=types.HttpOptions(timeout=120_000))  # ms; a hung call must fail, not freeze
         self._tool_stack: list[str] = []
 
     # ---- model plumbing -------------------------------------------------
@@ -151,7 +152,7 @@ class SnapSensei:
                 break
             except Exception as exc:
                 msg = str(exc)
-                if attempt == 3 or not any(c in msg for c in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED")):
+                if attempt == 3 or not any(c in msg for c in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "timed out", "Timeout")):
                     raise
                 stats.retries += 1
                 time.sleep(3 * (attempt + 1))
