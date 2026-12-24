@@ -1,0 +1,32 @@
+{
+ "h01.jpg": {"subject": "Health/life skills (printed, small side box)", "turns": [
+  {"q": "What phone number does the side box say children and adolescents should call?", "must_contain_any": ["1098"], "page_only": false},
+  {"q": "Which disease does the text use as an example of wrong information about catching it by sitting next to someone?", "must_contain_any": ["leprosy"], "page_only": true}]},
+ "h02.jpg": {"subject": "Geography (handwritten answer)", "turns": [
+  {"q": "What is characteristic number 3 in the student's answer?", "must_contain_any": ["land use"], "page_only": true},
+  {"q": "What does the student write under 'Basic facilities'?", "must_contain_any": ["limited"], "page_only": true}]},
+ "h03.jpg": {"subject": "Art (printed, picture captions)", "turns": [
+  {"q": "What size is given for Paul Cezanne's painting?", "must_contain_any": ["81 cm", "81cm", "81 x 65", "81×65", "81 × 65"], "page_only": true},
+  {"q": "Which years are given as the flourishing period of Cubism?", "must_contain_any": ["1907"], "page_only": true}]},
+ "h04.jpg": {"subject": "Marathi (printed, boxed text)", "turns": [
+  {"q": "What is the title of chapter 3 on this page?", "must_contain_any": ["जाहिरात लेखन", "advertisement writing", "advertisement-writing"], "page_only": true},
+  {"q": "According to the highlighted box, what is the main purpose of an advertisement?", "must_contain_any": ["आवड", "लक्ष वेध", "attention", "interest"], "page_only": true}]},
+ "h05.jpg": {"subject": "Hindi (play, small side box)", "turns": [
+  {"q": "Who is the author of this chapter?", "must_contain_any": ["माथुर", "mathur"], "page_only": true},
+  {"q": "In which year was the author born, according to the introduction box?", "must_contain_any": ["1917", "१९१७"], "page_only": true}]},
+ "h06.jpg": {"subject": "Hindi (poem, word box)", "turns": [
+  {"q": "In the word box, what meaning is given for 'रोष'?", "must_contain_any": ["गुस्सा", "anger"], "page_only": true},
+  {"q": "Which work is the poem excerpt taken from, as written in brackets at its end?", "must_contain_any": ["गोरी बैठी छत पर", "gori baithi chhat par", "gori baithi chat par"], "page_only": true}]},
+ "h07.jpg": {"subject": "Physics (formulas, worked example)", "turns": [
+  {"q": "What period does the solution of Example 5.10 get?", "must_contain_any": ["2.006"], "page_only": true},
+  {"q": "In Example 5.10, by what percentage does the period increase?", "must_contain_any": ["10%", "10 %", "10 percent", "10 per cent"], "page_only": true}]},
+ "h08.jpg": {"subject": "Physics (two columns, figure captions)", "turns": [
+  {"q": "What is the caption of Fig. 7.1 (b)?", "must_contain_any": ["plane wavefront", "plane waves"], "page_only": true},
+  {"q": "Which principle is section 7.4.3 about?", "must_contain_any": ["huygens"], "page_only": true}]},
+ "h09.jpg": {"subject": "Geography (handwritten notes)", "turns": [
+  {"q": "What lesson title is written at the top of the page?", "must_contain_any": ["secondary economic activities"], "page_only": true},
+  {"q": "What is reason (iii) the student gives for the uneven distribution of industries?", "must_contain_any": ["power", "transport"], "page_only": true}]},
+ "h10.jpg": {"subject": "Geography (handwritten table)", "turns": [
+  {"q": "According to the student's table, what is the birth rate in stage one?", "must_contain_any": ["very high"], "page_only": true},
+  {"q": "What does the student write about the economy in stage five?", "must_contain_any": ["industrial", "service"], "page_only": true}]}
+}
