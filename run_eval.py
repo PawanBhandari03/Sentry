@@ -57,11 +57,14 @@ def run(versions: list[Config], only: str | None, repeat: int, append: bool = Fa
         n_turns = {p: len(v["turns"]) for p, v in keys.items()}
         cnt = {}
         for r in old:
+            if r["error"]:  # a conversation with any failed turn is redone
+                cnt[(r["photo"], r["version"], r["rep"])] = -999
             cnt[(r["photo"], r["version"], r["rep"])] = cnt.get((r["photo"], r["version"], r["rep"]), 0) + 1
         done_convs = {k for k, c in cnt.items() if c == n_turns.get(k[0])}
         rows = [r for r in old if (r["photo"], r["version"], r["rep"]) in done_convs]
         print(f"resume: {len(done_convs)} finished conversations kept", flush=True)
     finished = {(r["photo"], r["version"], r["rep"]) for r in rows}
+    failed_streak = 0
     for photo, spec in keys.items():
         if only and photo != only:
             continue
@@ -98,6 +101,12 @@ def run(versions: list[Config], only: str | None, repeat: int, append: bool = Fa
                           f"img={row['image_tokens']:5} {row['seconds']:5.1f}s {err}", flush=True)
                     time.sleep(1)
                 save(rows)  # after every finished conversation
+                failed_streak = failed_streak + 1 if all(r["error"] for r in rows[-len(spec["turns"]):]) else 0
+                if failed_streak >= 3:  # e.g. the free tier's daily request limit: stop instead of burning through
+                    print("3 conversations in a row failed completely; stopping. Re-run with --resume later.", flush=True)
+                    summarize(rows)
+                    sentry_sdk.flush(timeout=30)
+                    return
     OUT.mkdir(exist_ok=True)
     if append and (OUT / RESULTS).exists():  # keep other versions' rows, replace these versions
         done = {(r["version"], r["photo"]) for r in rows}  # replace only the (version, photo) pairs just run
