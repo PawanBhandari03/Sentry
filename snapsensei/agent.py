@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -155,7 +156,9 @@ class SnapSensei:
                 if attempt == 3 or not any(c in msg for c in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "timed out", "Timeout")):
                     raise
                 stats.retries += 1
-                time.sleep(3 * (attempt + 1))
+                # free tier: 15 requests/minute. Gemini says how long to wait ("Please retry in 15.8s")
+                m = re.search(r"retry in ([\d.]+)s", msg)
+                time.sleep(float(m.group(1)) + 1 if m else 3 * (attempt + 1))
         u = r.usage_metadata
         if u:
             before_img = stats.image_tokens
