@@ -118,6 +118,8 @@ def main():
         for p in photos:
             src = ROOT / "photos" / f"{p['id']}.jpg"
             im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+            w, h = im.size
+            im = im.crop((0, 0, w, int(h * 0.92)))  # drop the bottom strip: book footers name the book
             im.thumbnail((900, 900))
             im.save(DOCS / "pages" / f"{p['id']}.jpg", quality=80)  # saved without EXIF
         print("docs/pages/: photos written")
