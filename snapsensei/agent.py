@@ -90,6 +90,15 @@ THOROUGH_READ = (
     "Copy numbers and non-English text exactly. Do not summarise. Do not invent text that is not visible. "
     "At the very end, on its own line, write: (my guess, not printed on the page) subject: <subject>."
 )
+# V5 fallback: Gemini can refuse to copy a printed page word for word (finish_reason RECITATION) and
+# return no text at all. Then read it again in the model's own words, keeping the facts exact.
+PARAPHRASE_READ = (
+    "Describe this page in your own words so that someone who cannot see it can answer any question about "
+    "it. Cover every heading, side box, caption, figure label, table value, formula, exercise and anything "
+    "handwritten. Keep all numbers, names, dates, units and key terms exactly as printed, but do not copy "
+    "long sentences word for word. At the very end, on its own line, write: "
+    "(my guess, not printed on the page) subject: <subject>."
+)
 
 
 @dataclass
@@ -99,6 +108,7 @@ class Config:
     image_every_turn: bool = True        # True = naive: attach photo to every request
     cache_notes: bool = False            # True = read_page reads the photo only once
     thorough_read: bool = False          # True = read prompt also covers margins, handwriting, labels
+    read_fallback: bool = False          # True = empty read (e.g. RECITATION) -> re-read in own words; else tool error
 
 
 V1 = Config("v1-naive", media_resolution=None, image_every_turn=True, cache_notes=False)
@@ -107,6 +117,10 @@ V2 = Config("v2-optimized", media_resolution="LOW", image_every_turn=False, cach
 V3 = Config("v3-fixed", media_resolution="LOW", image_every_turn=False, cache_notes=True, thorough_read=True)
 # V4: read once at DEFAULT resolution (LOW lost small side-bar text: 4/8 vs 8/8 reads), follow-ups text-only
 V4 = Config("v4-final", media_resolution=None, image_every_turn=False, cache_notes=True, thorough_read=True)
+# V5: V4 + fallback. The holdout showed read_page returning "" with status ok when Gemini stopped with
+# RECITATION on printed textbook pages; the agent then told the student the photo was unclear.
+V5 = Config("v5-fallback", media_resolution=None, image_every_turn=False, cache_notes=True,
+            thorough_read=True, read_fallback=True)
 
 
 @dataclass
@@ -228,6 +242,8 @@ class SnapSensei:
                 else:
                     raise ValueError(f"unknown tool {name}")
                 span.set_attribute("gen_ai.tool.call.result", json.dumps(out)[:4000])
+                if isinstance(out, dict) and out.get("fallback"):
+                    span.set_attribute("snapsensei.read_fallback", out["fallback"])
                 return out
             except Exception as exc:
                 stats.tool_errors += 1
@@ -250,8 +266,20 @@ class SnapSensei:
             tools=False,
             system="You transcribe photos of textbook pages and homework accurately.",
         )
-        s.notes = r.text or ""
-        return {"page_text": s.notes, "cached": False}
+        text = r.text or ""
+        out = {"cached": False}
+        if not text.strip() and self.cfg.read_fallback:
+            reason = str(r.candidates[0].finish_reason).split(".")[-1] if r.candidates else "NO_CANDIDATE"
+            r2 = self._call(stats, [self._image_part(s), PARAPHRASE_READ], tools=False,
+                            system="You describe photos of textbook pages and homework accurately.")
+            text = r2.text or ""
+            out["fallback"] = f"{reason} -> own-words read" + ("" if text.strip() else " (also empty)")
+            if not text.strip():
+                # fail loudly: an empty transcript must not look like a successful tool call
+                raise RuntimeError(f"read_page got no text from the model ({out['fallback']})")
+        s.notes = text
+        out["page_text"] = text
+        return out
 
     def _tool_make_quiz(self, s: Session, stats: Stats, n: int) -> dict:
         if not s.notes:

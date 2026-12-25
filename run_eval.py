@@ -1,4 +1,4 @@
-"""Runs the SAME photos and SAME questions through V1 and V2 and records tokens, time and accuracy.
+﻿"""Runs the SAME photos and SAME questions through V1 and V2 and records tokens, time and accuracy.
 
 Answer keys live in eval/answer_keys.json (written after the photos arrive):
 {
@@ -19,12 +19,13 @@ Output: runs/results.json and runs/results.csv
 import argparse
 import csv
 import json
+import re
 import time
 from pathlib import Path
 
 import sentry_sdk
 
-from snapsensei.agent import V1, V1_LOW, V2, V3, V4, Config, Session, SnapSensei, init_sentry
+from snapsensei.agent import V1, V1_LOW, V2, V3, V4, V5, Config, Session, SnapSensei, init_sentry
 
 ROOT = Path(__file__).parent
 PHOTOS = ROOT / "photos"
@@ -36,6 +37,9 @@ RESULTS = "results.json"
 def correct(answer: str, turn: dict) -> bool:
     # ignore markdown emphasis so "**30** large" matches "30 large"
     a = (answer or "").lower().replace("*", "").replace("_", " ")
+    # ignore LaTeX wrapping so "$81\text{ cm}$" matches "81 cm" and "$10\%$" matches "10%"
+    a = re.sub(r"\\text\{([^}]*)\}", r"\1", a).replace("\\%", "%").replace("$", "")
+    a = " ".join(a.split())
     return any(s.lower() in a for s in turn.get("must_contain_any", []))
 
 
@@ -161,6 +165,6 @@ if __name__ == "__main__":
     if a.rescore:
         rescore()
         raise SystemExit
-    cfgs = {"v1": V1, "v1low": V1_LOW, "v2": V2, "v3": V3, "v4": V4}
+    cfgs = {"v1": V1, "v1low": V1_LOW, "v2": V2, "v3": V3, "v4": V4, "v5": V5}
     init_sentry(environment="eval")
     run([cfgs[v] for v in a.versions.split(",")], a.only, a.repeat, a.append, a.resume)
