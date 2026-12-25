@@ -50,11 +50,33 @@ def init_sentry(environment: str = "dev", web: bool = False) -> None:
         dsn=os.environ["SENTRY_DSN"],
         environment=environment,
         traces_sample_rate=1.0,
-        server_name="snapsensei-local",  # don't send the laptop's real hostname
-        data_collection={"gen_ai": {"inputs": True, "outputs": True}},
+        server_name=os.environ.get("SNAPSENSEI_SERVER_NAME", "snapsensei-local"),  # never the real hostname
+        # No stack-frame locals: the hosted demo holds visitors' own Gemini keys in local variables.
+        data_collection={"gen_ai": {"inputs": True, "outputs": True}, "stack_frame_variables": False},
         integrations=[GoogleGenAIIntegration()],
+        before_send=_scrub_keys,
+        before_send_span=_scrub_keys,
         **kw,
     )
+
+
+_GOOGLE_KEY = re.compile(r"AIza[0-9A-Za-z_\-]{20,}")
+
+
+def _scrub_keys(item, _hint=None):
+    """Belt and braces: replace anything shaped like a Google API key before it leaves the process."""
+    def walk(x):
+        if isinstance(x, str):
+            return _GOOGLE_KEY.sub("[gemini-key]", x)
+        if isinstance(x, dict):
+            return {k: walk(v) for k, v in x.items()}
+        if isinstance(x, list):
+            return [walk(v) for v in x]
+        return x
+    try:
+        return walk(item) if isinstance(item, (dict, list)) else item
+    except Exception:
+        return item
 
 
 QUICK_READ = ("Transcribe this page faithfully: all text, formulas, exercises, table values. "
@@ -126,10 +148,11 @@ class Session:
 
 
 class SnapSensei:
-    def __init__(self, cfg: Config = V1, model: str = MODEL):
+    def __init__(self, cfg: Config = V1, model: str = MODEL, api_key: str | None = None):
         self.cfg = cfg
         self.model = model
-        self.client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+        # api_key: a visitor's own Gemini key (hosted demo); used for this call only, never stored
+        self.client = genai.Client(api_key=api_key or os.environ["GEMINI_API_KEY"],
                                    http_options=types.HttpOptions(timeout=120_000))  # ms; a hung call must fail, not freeze
         self._tool_stack: list[str] = []
 

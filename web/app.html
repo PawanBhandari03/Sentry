@@ -12,12 +12,20 @@
 <body class="dash">
 <div class="top">
   <a class="logo" href="/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>SnapSensei</a>
-  <div class="right"><a href="/">Home</a><a id="sentry-link" href="https://pawan-bhandari.sentry.io/explore/agents/" target="_blank" rel="noopener">Open Sentry &nearr;</a></div>
+  <div class="right"><a href="/">Home</a><a href="/replay/">Replay real runs</a><a id="sentry-link" href="https://pawan-bhandari.sentry.io/explore/agents/" target="_blank" rel="noopener">Open Sentry &nearr;</a></div>
 </div>
 
 <div class="grid">
   <!-- left: photo + version -->
   <aside class="panel">
+    <div id="keybox" hidden style="margin-bottom:22px">
+      <h3>Gemini access</h3>
+      <div class="note" id="trialnote" style="margin-top:0">Free trial: loading&hellip;</div>
+      <input id="gkey" type="password" autocomplete="off" spellcheck="false" placeholder="or paste your own Gemini API key"
+        style="width:100%;margin-top:10px;font-family:var(--mono);font-size:.8rem;padding:9px 10px;border:1.5px solid var(--ink);border-radius:8px;background:#fff">
+      <div class="note">Your key stays in this browser tab and is sent only with your own requests. It is never stored or logged.
+        Get one free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</div>
+    </div>
     <h3>1 &middot; Your photo</h3>
     <label class="drop" id="drop">
       <input id="file" type="file" accept="image/*" hidden>

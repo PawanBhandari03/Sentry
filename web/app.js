@@ -2,7 +2,28 @@
 const $ = s => document.querySelector(s);
 const fmt = n => Math.round(n).toLocaleString('en-US');
 const ORG = 'https://pawan-bhandari.sentry.io';
-const st = { session: null, turns: [], busy: false };
+const st = { session: null, turns: [], busy: false, cfg: { public: false } };
+
+// ---- hosted demo: free trial or the visitor's own Gemini key (kept in sessionStorage only) ----
+const keyInput = document.getElementById('gkey');
+const keyHeaders = () => { const k = (keyInput && keyInput.value.trim()) || ''; return k ? { 'X-Gemini-Key': k } : {}; };
+async function loadConfig() {
+  try { st.cfg = await (await fetch('/api/config')).json(); } catch (e) { return; }
+  if (!st.cfg.public) return;
+  $('#keybox').hidden = false;
+  const sl = $('#sentry-link'); if (sl) sl.hidden = true;  // the Sentry org is private
+  keyInput.value = sessionStorage.getItem('gkey') || '';
+  keyInput.oninput = () => { sessionStorage.setItem('gkey', keyInput.value.trim()); trialNote(); };
+  trialNote();
+}
+function trialNote() {
+  const c = st.cfg, n = $('#trialnote'); if (!c.public) return;
+  if (keyInput.value.trim()) { n.innerHTML = '<b>Using your own key.</b> No limits from this site.'; return; }
+  n.innerHTML = c.trial_open && c.trial_photos_left > 0
+    ? `<b>Free trial:</b> ${c.trial_photos_left} photo${c.trial_photos_left === 1 ? '' : 's'} left today, ${c.trial_turns} questions each, on my key.`
+    : '<b>Free trial used up for today.</b> Paste your own free key below to keep going.';
+}
+loadConfig();
 
 const msgs = $('#msgs'), q = $('#q'), send = $('#send'), form = $('#form');
 const version = () => document.querySelector('input[name=v]:checked').value;
@@ -38,10 +59,11 @@ async function newSession() {
   setEnabled(false);
   const fd = new FormData(); fd.append('file', currentFile); fd.append('version', version());
   try {
-    const r = await fetch('/api/session', { method: 'POST', body: fd });
+    const r = await fetch('/api/session', { method: 'POST', body: fd, headers: keyHeaders() });
     if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
     const d = await r.json();
     st.session = d.session; resetPanels(); setEnabled(true); q.focus();
+    if (st.cfg.public) loadConfig();
   } catch (e) { addMsg('bot err', 'Could not start: ' + e.message); }
 }
 function pickFile(f) {
@@ -79,11 +101,11 @@ async function ask(text) {
   const t0 = performance.now();
   const tick = setInterval(() => wait.textContent = `thinking\u2026 ${((performance.now() - t0) / 1000).toFixed(0)}s`, 500);
   try {
-    const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session: st.session, message: text }) });
+    const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json', ...keyHeaders() }, body: JSON.stringify({ session: st.session, message: text }) });
     const d = await r.json();
     clearInterval(tick); wait.remove();
     if (!r.ok) { addMsg('bot err', d.detail || 'Something went wrong. Try again.'); }
-    else { addMsg('bot', '', render(d.answer)); st.turns.push(d.turn); drawLast(d.turn, d.totals); drawChart(); drawWaterfall(d.turn); const l = $('#conv-link'); l.href = `${ORG}/explore/agents/conversations/${d.conversation}/`; l.hidden = false; }
+    else { addMsg('bot', '', render(d.answer)); st.turns.push(d.turn); drawLast(d.turn, d.totals); drawChart(); drawWaterfall(d.turn); if (d.conversation) { const l = $('#conv-link'); l.href = `${ORG}/explore/agents/conversations/${d.conversation}/`; l.hidden = false; } }
   } catch (e) { clearInterval(tick); wait.remove(); addMsg('bot err', 'Network error: ' + e.message); }
   st.busy = false; setEnabled(true); q.focus();
 }

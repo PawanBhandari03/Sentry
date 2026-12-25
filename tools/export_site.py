@@ -61,6 +61,7 @@ def summarise(rows):
             "image_tokens": round(sum(num(r["image_tokens"]) for r in rs) / reps),
             "output_tokens": round(sum(num(r["output_tokens"]) for r in rs) / reps),
             "model_calls": round(sum(num(r["model_calls"]) for r in rs) / reps),
+            "seconds": round(sum(num(r["seconds"], float) for r in rs) / reps, 1),
             "followup_median_s": round(statistics.median(t2), 1) if t2 else None,
         }
     return out

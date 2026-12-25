@@ -1,0 +1,20 @@
+# Render Blueprint: New > Blueprint, pick this repo. Free web service (sleeps when idle).
+services:
+  - type: web
+    name: snapsensei
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /api/config
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.4
+      - key: SNAPSENSEI_PUBLIC
+        value: "1"
+      - key: SNAPSENSEI_SERVER_NAME
+        value: snapsensei-render
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
