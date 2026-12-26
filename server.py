@@ -71,12 +71,12 @@ def _clean_key(key: str | None) -> str | None:
     return key
 
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 def home():
     return FileResponse(WEB / "index.html")
 
 
-@app.get("/app")
+@app.api_route("/app", methods=["GET", "HEAD"])
 def dashboard():
     return FileResponse(WEB / "app.html")
 
@@ -86,7 +86,7 @@ def replay_redirect():
     return RedirectResponse("/replay/")
 
 
-@app.get("/api/config")
+@app.api_route("/api/config", methods=["GET", "HEAD"])
 def config(request: Request):
     if not PUBLIC:
         return {"public": False}
