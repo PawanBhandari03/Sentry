@@ -21,8 +21,8 @@ flowchart LR
     C1 --> T["execute_tool read_page<br/>photo read once into notes"]
     T --> C2["chat: answer from notes<br/>(text only)"]
     C2 --> R([Answer])
-    A -. grouped by session .-> S[(Sentry Conversation)]
-    T -. snapsensei.read_fallback .-> D[[Sentry dashboard]]
+    A -.->|grouped by session| S[(Sentry Conversation)]
+    T -.->|read_fallback attribute| D[[Sentry dashboard]]
 ```
 
 ## Versions compared
