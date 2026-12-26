@@ -2,22 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#F3EEE4">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SnapSensei: every pixel is a token</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/style.css?v=3">
+<link rel="stylesheet" href="/static/style.css?v=5">
 </head>
 <body>
+<header class="nav"><div class="navin">
+  <a class="logo" href="/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>SnapSensei</a>
+  <nav>
+    <a href="#learned">The findings</a><a href="#results">The numbers</a><a href="#how">Inside the agent</a><a href="/replay/">Replay runs</a>
+    <a class="cta-nav" href="/app">Try it live &rarr;</a>
+  </nav>
+</div></header>
 <div class="wrap">
-  <header class="nav">
-    <a class="logo" href="/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>SnapSensei</a>
-    <nav>
-      <a href="#learned">The findings</a><a href="#results">The numbers</a><a href="#how">Inside the agent</a><a href="/replay/">Replay runs</a>
-      <a class="cta-nav" href="/app">Try it live &rarr;</a>
-    </nav>
-  </header>
-
   <main class="hero">
     <div>
       <div class="eyebrow">DEV &times; Sentry Agent Tracing Challenge</div>
@@ -93,8 +94,16 @@
     <a class="btn" href="/app">Try it live &rarr;</a>
   </section>
 
-  <footer><span>SnapSensei &middot; built for the DEV &times; Sentry Agent Tracing Challenge</span><span><a href="https://github.com/PawanBhandari03/Sentry">Source on GitHub</a> &middot; Python &middot; Gemini &middot; Sentry Agent Tracing</span></footer>
 </div>
-<script src="/static/landing.js?v=3"></script>
+<footer class="foot">
+  <div class="footin">
+    <div><a class="logo" href="/"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>SnapSensei</a>
+      <p>A homework tutor that reads photos of pages, built to measure what a photo costs inside an AI agent. Traced with Sentry.</p></div>
+    <div><h5>Explore</h5><ul><li><a href="/#learned">The findings</a></li><li><a href="/#results">The numbers</a></li><li><a href="/replay/">Replay every run</a></li><li><a href="/app">Try it live</a></li></ul></div>
+    <div><h5>Project</h5><ul><li><a href="https://github.com/PawanBhandari03/Sentry">Source on GitHub</a></li><li><a href="https://dev.to/pawan003">Write-up on DEV</a></li><li><a href="https://sentry.io">Sentry Agent Tracing</a></li></ul></div>
+  </div>
+  <div class="legal"><span>Built solo by @pawan003 for the DEV &times; Sentry Agent Tracing Challenge.</span><span>Python &middot; Gemini 3.5 Flash-Lite &middot; Sentry</span></div>
+</footer>
+<script src="/static/landing.js?v=4"></script>
 </body>
 </html>

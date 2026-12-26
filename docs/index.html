@@ -3,227 +3,221 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pixels are tokens · SnapSensei</title>
-<meta name="description" content="What a photo costs inside an AI agent loop: a homework-photo tutor, traced with Sentry Agent Tracing. Replay every real run.">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#F3EEE4">
+<title>Replay every run · SnapSensei</title>
+<meta name="description" content="What a photo costs inside an AI agent loop: every real run of a homework-photo tutor, traced with Sentry Agent Tracing, side by side.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=5">
 <style>
-:root{--paper:#F3EEE4;--surface:#FBF8F2;--ink:#17150F;--muted:#6A6458;--line:#DAD2C1;--soft:#ECE5D6;
-  --photo:#E2431D;--good:#2E7D5B;--bad:#B3361A;--text:#2B2820;
-  --serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--r:14px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
-em{font-style:italic;color:var(--photo)}.mono{font-family:var(--mono)}
-.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.nav{position:sticky;top:14px;z-index:50;display:flex;align-items:center;justify-content:space-between;margin:16px 0 0;padding:9px 10px 9px 20px;
-  background:rgba(251,248,242,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink)}
-.navwrap{position:sticky;top:0;z-index:50}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.25rem;text-decoration:none}
-.logo i{display:grid;grid-template-columns:repeat(3,7px);grid-template-rows:repeat(3,7px);gap:2px}
-.logo i b{background:var(--ink);border-radius:1px}.logo i b:nth-child(2),.logo i b:nth-child(6),.logo i b:nth-child(7){background:var(--photo)}
-.nav nav{display:flex;gap:4px;align-items:center;font-size:.9rem}
-.nav nav a{text-decoration:none;color:#3d392f;padding:8px 14px;border-radius:999px;font-weight:500}.nav nav a:hover{background:var(--soft);color:var(--ink)}
-.nav nav a.cta-nav{background:var(--photo);color:#fff;border:1.5px solid var(--ink);margin-left:8px;font-weight:600;padding:8px 18px}.nav nav a.cta-nav:hover{background:#c9370f}
-.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;font-family:var(--sans);transition:transform .15s}
-.btn:hover{transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--ink)}.btn.small{padding:7px 15px;font-size:.84rem}
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:40px 0 80px}
-.hero h1{font-size:clamp(2.8rem,6vw,4.8rem);margin:16px 0 22px}
-.hero p.lead{font-size:1.15rem;color:#3d392f;max-width:33em;margin:0 0 30px}.cta{display:flex;gap:12px;flex-wrap:wrap}
-.stage{background:var(--surface);border:1.5px solid var(--ink);border-radius:var(--r);padding:16px;box-shadow:8px 8px 0 var(--ink)}
-.stage canvas{width:100%;display:block;border:1px solid var(--line);border-radius:8px;background:#fff}
-.stage .bar{display:flex;align-items:flex-end;justify-content:space-between;margin-top:14px;gap:12px}
-.counter{font-family:var(--mono);font-size:2.6rem;font-weight:600;line-height:1;color:var(--photo)}.counter small{font-size:.9rem;color:var(--muted);font-weight:400;margin-left:6px}
-.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
-.seg button{font-family:var(--mono);font-size:.78rem;padding:8px 14px;border:0;background:transparent;cursor:pointer;color:var(--ink)}.seg button.on{background:var(--ink);color:var(--paper)}
+/* replay-page specific */
+.rhero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:56px 0 84px}
+.rhero h1{font-size:clamp(2.5rem,5.2vw,4.3rem);margin:16px 0 22px}
+.rhero p.lead{font-size:1.15rem;color:#3d392f;max-width:34em;margin:0 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stage canvas{aspect-ratio:1/1;background:#fff}
 .cap{font-size:.8rem;color:var(--muted);margin-top:10px}
-section{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
-section h2{font-size:clamp(1.9rem,3.4vw,2.8rem);margin:10px 0 14px;max-width:19em}
-section p.sub{color:#3d392f;max-width:42em;font-size:1.05rem;margin:0 0 34px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px}
-/* lanes */
-.lanes{display:grid;gap:18px}
+.lanes{display:grid;gap:22px}
 .lane{display:grid;grid-template-columns:150px 1fr 150px;gap:18px;align-items:center}
 .lane .name{font-family:var(--serif);font-size:1.3rem;font-weight:600}.lane .name small{display:block;font-family:var(--sans);font-size:.8rem;color:var(--muted);font-weight:400}
 .steps{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.step{position:relative;border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px 10px 12px;background:#fff;font-family:var(--mono);font-size:.78rem;min-width:118px;opacity:.25;transition:opacity .3s,transform .3s}
+.step{border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fff;font-family:var(--mono);font-size:.78rem;min-width:118px;opacity:.25;transition:opacity .3s,transform .3s}
 .step.on{opacity:1;transform:translateY(-2px)}.step .ph{display:inline-block;margin-top:6px;padding:2px 7px;border-radius:5px;font-size:.72rem}
 .step .ph.y{background:var(--photo);color:#fff}.step .ph.n{background:var(--soft);color:var(--muted)}
 .sep{font-family:var(--mono);font-size:.72rem;color:var(--muted);padding:0 4px}
 .total{font-family:var(--mono);text-align:right}.total b{display:block;font-size:1.8rem;color:var(--photo)}.total span{font-size:.75rem;color:var(--muted)}
-/* dots */
 .dots{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.row8{display:flex;gap:10px;margin:14px 0 8px}.row8 i{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:#fff;transition:background .25s,transform .25s}
+.dots .card{box-shadow:5px 5px 0 var(--ink);border:1.5px solid var(--ink)}
+.row8{display:flex;gap:10px;margin:16px 0 10px}.row8 i{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:#fff;transition:background .25s,transform .25s}
 .row8 i.hit{background:var(--good);transform:scale(1.08)}.row8 i.miss{background:var(--soft);border-style:dashed}
-.big{font-family:var(--mono);font-size:2.2rem;font-weight:600}
-/* results */
-table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.dots .big{font-family:var(--mono);font-size:2.2rem;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
-td.n{font-family:var(--mono);white-space:nowrap}.hb{height:8px;border-radius:4px;background:var(--text);margin-top:5px}.hb.p{background:var(--photo)}
-tr.final td{background:#fff}.tag{font-family:var(--mono);font-size:.7rem;padding:2px 7px;border-radius:5px;background:var(--ink);color:var(--paper);margin-left:6px}
-/* replay */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.chips button{font-family:var(--mono);font-size:.78rem;border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:6px 12px;cursor:pointer}
-.chips button.on{background:var(--ink);color:var(--paper)}.chips button.h{border-style:dashed}
-.cols{display:grid;grid-template-columns:240px 1fr 1fr;gap:18px;align-items:start}
-.thumb{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;position:sticky;top:90px}
-.thumb img{width:100%;border-radius:8px;display:block}.thumb .ph0{aspect-ratio:3/4;border-radius:8px;background:repeating-linear-gradient(0deg,#fff 0 14px,var(--soft) 14px 16px);display:grid;place-items:center;font-family:var(--mono);font-size:.75rem;color:var(--muted);text-align:center;padding:10px}
-.col .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
-select{font-family:var(--mono);font-size:.82rem;padding:7px 10px;border:1.5px solid var(--ink);border-radius:8px;background:#fff}
+td.n{font-family:var(--mono);white-space:nowrap}.hb{height:8px;border-radius:4px;background:var(--text-tok);margin-top:5px}.hb.p{background:var(--photo)}
+tr.final td{background:#fff}.tag2{font-family:var(--mono);font-size:.68rem;padding:2px 8px;border-radius:99px;background:var(--photo);color:#fff;margin-left:8px}
+.tbl-cap{margin:0 0 10px;font-family:var(--serif);font-size:1.5rem}
+
+/* picker */
+.groups{display:grid;gap:18px;margin-bottom:26px}
+.group h4{margin:0 0 10px;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.group h4 b{color:var(--ink)}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.th{width:62px;padding:0;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;overflow:hidden;font-family:var(--mono);font-size:.66rem;color:var(--muted);transition:transform .15s,border-color .15s}
+.th img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--soft)}
+.th span{display:block;padding:3px 0 4px}
+.th:hover{transform:translateY(-2px);border-color:var(--ink)}
+.th.h{border-style:dashed}
+.th.on{border-color:var(--photo);box-shadow:0 0 0 2px var(--photo);color:var(--ink)}
+.cols{display:grid;grid-template-columns:260px 1fr 1fr;gap:20px;align-items:start}
+.thumbcard{position:sticky;top:84px;background:var(--surface);border:1.5px solid var(--ink);border-radius:var(--r);padding:12px;box-shadow:5px 5px 0 var(--ink)}
+.thumbcard img{width:100%;border-radius:8px;display:block}
+.thumbcard .sub2{font-size:.84rem;color:#3d392f;margin:10px 2px 0}
+.thumbcard .badge{display:inline-block;font-family:var(--mono);font-size:.68rem;padding:2px 8px;border-radius:99px;border:1px dashed var(--ink);margin-left:6px}
+.thumbcard .seg{margin-top:12px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pill{font-family:var(--mono);font-size:.74rem;padding:6px 11px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer;color:#3d392f;transition:all .15s}
+.pill:hover{border-color:var(--ink)}
+.pill.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pill.fin.on{background:var(--photo);border-color:var(--ink);color:#fff}
+.colhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:2px 2px 12px;font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.colhead b{color:var(--ink)}
+.vabout{font-size:.82rem;color:var(--muted);margin:-4px 2px 14px;min-height:2.6em}
 .turn{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
-.turn .q{font-weight:600;margin-bottom:8px}.turn .a{font-size:.9rem;color:#3d392f;white-space:pre-wrap;max-height:9.5em;overflow:hidden;position:relative}
-.turn .a.open{max-height:none}.turn .more{font-size:.78rem;color:var(--muted);cursor:pointer;border:0;background:none;padding:4px 0;text-decoration:underline}
+.turn .q{font-weight:600;margin-bottom:8px}
+.turn .a{font-size:.9rem;color:#3d392f;white-space:pre-wrap;max-height:9.5em;overflow:hidden}
+.turn .a.open{max-height:none}
+.turn .more{font-size:.78rem;color:var(--muted);cursor:pointer;border:0;background:none;padding:4px 0;font-family:var(--sans)}
+.turn .more:hover{color:var(--ink)}
 .verdict{font-family:var(--mono);font-size:.75rem;padding:2px 8px;border-radius:5px;color:#fff}.verdict.ok{background:var(--good)}.verdict.no{background:var(--bad)}
 .tokbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--soft);margin:12px 0 6px}.tokbar i{display:block;height:100%}
 .meta{display:flex;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:.74rem;color:var(--muted)}.meta b{color:var(--ink)}
-.legend{display:flex;gap:16px;font-size:.8rem;color:var(--muted);margin:-14px 0 22px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);font-size:.88rem}
-@media(max-width:900px){.hero,.dots{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.lane{grid-template-columns:1fr}.total{text-align:left}.nav nav a:not(.cta-nav):not(.home){display:none}.nav{border-radius:18px}}
+.legend{display:flex;gap:18px;font-size:.8rem;color:var(--muted);margin:0 0 22px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media(max-width:1100px){.rhero,.dots{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.thumbcard{position:static}.lane{grid-template-columns:1fr}.total{text-align:left}}
 </style>
 </head>
 <body>
-<div class="wrap navwrap">
-  <header class="nav">
-    <a class="logo" href="../"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>SnapSensei</a>
-    <nav><a class="home" href="../">&larr; Home</a><a href="#paid">Where it&rsquo;s paid</a><a href="#results">The numbers</a><a href="#replay">Replays</a>
-      <a class="cta-nav" href="../app">Try it live &rarr;</a></nav>
-  </header>
-</div>
-<div class="wrap">
+<header class="nav"><div class="navin">
+  <a class="logo" href="../"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>SnapSensei</a>
+  <nav><a href="#paid">Where it&rsquo;s paid</a><a href="#catch">The catch</a><a href="#results">The numbers</a><a href="#replay">Replays</a><a class="cta-nav" href="../app">Try it live &rarr;</a></nav>
+</div></header>
 
-  <div class="hero">
+<div class="wrap">
+  <main class="rhero">
     <div>
-      <div class="eyebrow">A homework-photo tutor · traced with Sentry</div>
-      <h1>Pixels are <em>tokens</em>.</h1>
-      <p class="lead">A phone photo of a textbook page costs <b>1,102 tokens</b> before the agent reads a word of your question. My first agent paid that again on every model call. Sentry's traces showed me where, and showed me when my cheap fix quietly broke the answers.</p>
-      <div class="cta"><a class="btn" href="#replay">Replay a real session</a><a class="btn ghost" href="#paid">See where it's paid</a></div>
+      <div class="eyebrow">Replay &middot; every real run</div>
+      <h1>Watch every run, <em>side by side.</em></h1>
+      <p class="lead">These are the real questions, answers and token counts from the evaluation behind the write-up: 27 page photos, five versions of the agent, every run saved. Pick a page, pick two versions, and see what the photo cost.</p>
+      <div class="cta"><a class="btn" href="#replay">Pick a page &darr;</a><a class="btn ghost" href="#paid">See where it&rsquo;s paid</a></div>
     </div>
     <div class="stage">
-      <canvas id="page" width="560" height="560" aria-label="A page divided into token tiles"></canvas>
+      <canvas id="page" width="640" height="640" aria-label="A real page photo divided into token tiles"></canvas>
       <div class="bar">
         <div class="counter"><span id="count">0</span><small>tokens</small></div>
         <div class="seg"><button class="on" data-res="default">default</button><button data-res="low">LOW</button></div>
       </div>
-      <div class="cap" id="cap">Measured on real phone photos (3072×4080) with gemini-3.5-flash-lite: one tile per token.</div>
+      <div class="cap" id="cap">One real page photo. Each tile is about one token.</div>
     </div>
-  </div>
+  </main>
 </div>
 
 <section id="paid"><div class="wrap">
-  <div class="eyebrow">01 · Where the photo gets paid for</div>
+  <div class="eyebrow">01 &middot; Where the photo gets paid for</div>
   <h2>One question, three model calls, three copies of the photo.</h2>
-  <p class="sub">The trace showed every <span class="mono">gen_ai.chat</span> span in V1 carrying the full photo: the agent call, the <span class="mono">read_page</span> tool, and the answer call. A follow-up question sent it twice more: once from history, once new. The final version reads it once.</p>
+  <p class="sub">The trace showed every <span class="mono">gen_ai.chat</span> span in V1 carrying the full photo: the agent call, the <span class="mono">read_page</span> tool, and the answer call. A follow-up sent it twice more, once from history and once new. The final version reads it once.</p>
   <div class="card lanes" id="lanes">
     <div class="lane"><div class="name">V1 naive<small>photo on every call</small></div>
       <div class="steps">
         <div class="step">agent call<br><span class="ph y">photo 1,102</span></div>
         <div class="step">read_page<br><span class="ph y">photo 1,102</span></div>
         <div class="step">answer call<br><span class="ph y">photo 1,102</span></div>
-        <span class="sep">follow-up →</span>
-        <div class="step">answer call<br><span class="ph y">photo ×2 · 2,204</span></div>
+        <span class="sep">follow-up &rarr;</span>
+        <div class="step">answer call<br><span class="ph y">photo &times;2 &middot; 2,204</span></div>
       </div>
       <div class="total"><b id="t1">0</b><span>photo tokens, 2 questions</span></div></div>
     <div class="lane"><div class="name">V5 final<small>read once, full quality</small></div>
       <div class="steps">
         <div class="step">agent call<br><span class="ph n">text only</span></div>
-        <div class="step">read_page<br><span class="ph y">photo 1,102 · once</span></div>
+        <div class="step">read_page<br><span class="ph y">photo 1,102 &middot; once</span></div>
         <div class="step">answer call<br><span class="ph n">notes only</span></div>
-        <span class="sep">follow-up →</span>
+        <span class="sep">follow-up &rarr;</span>
         <div class="step">answer call<br><span class="ph n">text only</span></div>
       </div>
       <div class="total"><b id="t4">0</b><span>photo tokens, 2 questions</span></div></div>
-    <div><button class="btn small ghost" id="replayLanes">▶ Play again</button></div>
+    <div><button class="btn small ghost" id="replayLanes">&#9654; Play again</button></div>
   </div>
 </div></section>
 
 <section id="catch"><div class="wrap">
-  <div class="eyebrow">02 · The cheap setting has a catch</div>
+  <div class="eyebrow">02 &middot; The cheap setting has a catch</div>
   <h2>LOW resolution cut the photo to 266 tokens. It also lost the side box.</h2>
-  <p class="sub">My V2 read the photo once at LOW. Tokens dropped fast, but the trace's <span class="mono">read_page</span> output had no side-box text, so the agent said the page didn't have the answer. I read the same page 8 times at each setting and checked for the side-box line.</p>
+  <p class="sub">V2 read the photo once at LOW. Tokens dropped fast, but the <span class="mono">read_page</span> output in the trace had no side-box text, so the agent said the page didn&rsquo;t have the answer. I read the same page 8 times at each setting and checked for the side-box line.</p>
   <div class="dots" id="dots">
-    <div class="card"><div class="eyebrow">LOW · 266 tokens</div><div class="row8" data-hits="4"></div><div class="big"><span>0</span> / 8</div><div class="cap">side box captured</div></div>
-    <div class="card"><div class="eyebrow">default · 1,102 tokens</div><div class="row8" data-hits="8"></div><div class="big"><span>0</span> / 8</div><div class="cap">side box captured</div></div>
+    <div class="card"><div class="eyebrow">LOW &middot; 266 tokens</div><div class="row8" data-hits="4"></div><div class="big"><span>0</span> / 8</div><div class="cap">side box captured</div></div>
+    <div class="card"><div class="eyebrow">default &middot; 1,102 tokens</div><div class="row8" data-hits="8"></div><div class="big"><span>0</span> / 8</div><div class="cap">side box captured</div></div>
   </div>
 </div></section>
 
 <section id="results"><div class="wrap">
-  <div class="eyebrow">03 · Same photos, same questions</div>
+  <div class="eyebrow">03 &middot; Same photos, same questions</div>
   <h2>Every version, measured.</h2>
   <p class="sub" id="resultsSub">Per run, averaged over repeated runs. Every number comes from the saved eval results, the same runs that are in Sentry.</p>
+  <div id="wins"></div>
   <div class="card" style="overflow-x:auto"><table id="tbl"></table></div>
   <div id="holdout"></div>
 </div></section>
 
 <section id="replay"><div class="wrap">
-  <div class="eyebrow">04 · Replay</div>
+  <div class="eyebrow">04 &middot; Replay</div>
   <h2>Pick a page. Compare any two versions.</h2>
-  <p class="sub">These are the real questions, answers and token counts from the eval runs. Dashed pages are the holdout: photos the agent never saw while I was fixing it.</p>
-  <div class="legend"><span><i style="background:var(--photo)"></i>photo tokens</span><span><i style="background:var(--text)"></i>text input tokens</span><span><i style="background:#9b937f"></i>output tokens</span></div>
-  <div class="chips" id="chips"></div>
+  <p class="sub">Dashed pages are the holdout: photos the agent never saw while I was fixing it. Pick two versions to put side by side.</p>
+  <div class="groups">
+    <div class="group"><h4><b>Main set</b> &middot; 17 pages</h4><div class="thumbs" id="mainThumbs"></div></div>
+    <div class="group"><h4><b>Holdout</b> &middot; 10 pages it had never seen</h4><div class="thumbs" id="holdThumbs"></div></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--photo)"></i>photo tokens</span><span><i style="background:var(--text-tok)"></i>text input tokens</span><span><i style="background:#9b937f"></i>output tokens</span></div>
   <div class="cols">
-    <div class="thumb" id="thumb"></div>
+    <div class="thumbcard" id="thumb"></div>
     <div class="col" id="colA"></div>
     <div class="col" id="colB"></div>
   </div>
 </div></section>
 
-<footer><div class="wrap">
-  Built solo by <a href="https://dev.to/pawan003">@pawan003</a> for the DEV × Sentry Agent Tracing Challenge.
-  Model: <span class="mono" id="model">gemini-3.5-flash-lite</span> · tracing: Sentry Python SDK 3.1.0 (<span class="mono">gen_ai.invoke_agent</span>, <span class="mono">gen_ai.execute_tool</span>, <span class="mono">gen_ai.chat</span>).
-  · <a href="https://github.com/PawanBhandari03/Sentry">Source on GitHub</a>
-</div></footer>
+<footer class="foot">
+  <div class="footin">
+    <div><a class="logo" href="../"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>SnapSensei</a>
+      <p>A homework tutor that reads photos of pages, built to measure what a photo costs inside an AI agent. Traced with Sentry.</p></div>
+    <div><h5>Explore</h5><ul><li><a href="../#learned">The findings</a></li><li><a href="../#results">The numbers</a></li><li><a href="#replay">Replay every run</a></li><li><a href="../app">Try it live</a></li></ul></div>
+    <div><h5>Project</h5><ul><li><a href="https://github.com/PawanBhandari03/Sentry">Source on GitHub</a></li><li><a href="https://dev.to/pawan003">Write-up on DEV</a></li><li><a href="https://sentry.io">Sentry Agent Tracing</a></li></ul></div>
+  </div>
+  <div class="legal"><span>Built solo by @pawan003 for the DEV &times; Sentry Agent Tracing Challenge.</span><span>Model <span class="mono" id="model">gemini-3.5-flash-lite</span> &middot; Sentry Python SDK 3.1</span></div>
+</footer>
 
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const fmt = n => n == null ? "–" : Math.round(n).toLocaleString("en-US");
 
-/* ---------- hero: tile the page ---------- */
+/* ---------- hero: tile a real page photo ---------- */
 const RES = {default: {cols: 29, rows: 38, n: 1102, cap: "Default resolution: 29 × 38 = 1,102 tiles, one per token."},
              low: {cols: 14, rows: 19, n: 266, cap: "media_resolution LOW: 14 × 19 = 266 tiles. Cheaper, and blurrier to the model."}};
 const cv = $("#page"), cx = cv.getContext("2d");
+const photo = new Image(); let photoReady = false; photo.onload = () => { photoReady = true; tile("default"); }; photo.src = "pages/p04.jpg";
 let anim = null;
-function drawPage() {
-  const W = cv.width, H = cv.height, pw = 380, ph = 504, x0 = (W - pw) / 2, y0 = (H - ph) / 2;
-  cx.fillStyle = "#fff"; cx.fillRect(0, 0, W, H);
-  cx.save(); cx.translate(W / 2, H / 2); cx.rotate(-0.025); cx.translate(-W / 2, -H / 2);
-  cx.fillStyle = "#FBF8F2"; cx.fillRect(x0, y0, pw, ph); cx.strokeStyle = "#17150F"; cx.lineWidth = 1.5; cx.strokeRect(x0, y0, pw, ph);
-  cx.fillStyle = "#17150F"; cx.fillRect(x0 + 26, y0 + 28, 190, 14);
-  let y = y0 + 64;
-  for (let i = 0; i < 16; i++) { cx.fillStyle = "#b9b09c"; cx.fillRect(x0 + 26, y, (i % 5 == 4 ? 150 : 210), 5); y += 13; }
-  cx.strokeStyle = "#E2431D"; cx.lineWidth = 2; cx.strokeRect(x0 + 252, y0 + 64, 104, 150);
-  for (let i = 0; i < 9; i++) { cx.fillStyle = "#d58b76"; cx.fillRect(x0 + 262, y0 + 80 + i * 14, 80, 4); }
-  y += 14; cx.strokeStyle = "#17150F"; cx.lineWidth = 1; cx.strokeRect(x0 + 26, y, 330, 90);
-  for (let r = 1; r < 4; r++) { cx.beginPath(); cx.moveTo(x0 + 26, y + r * 22.5); cx.lineTo(x0 + 356, y + r * 22.5); cx.stroke(); }
-  y += 110; for (let i = 0; i < 6; i++) { cx.fillStyle = "#b9b09c"; cx.fillRect(x0 + 26, y, 300 - (i % 3) * 40, 5); y += 13; }
-  cx.restore();
-  return {x0, y0, pw, ph};
+function pageBox() { const ph = cv.height - 56, pw = ph * photo.width / photo.height; return {x0: (cv.width - pw) / 2, y0: 28, pw, ph}; }
+function drawBase(mode) {
+  const b = pageBox();
+  cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
+  if (mode === "low") {  // what the model gets at LOW: the same photo, much blurrier
+    const t = document.createElement("canvas"); t.width = Math.round(b.pw / 7); t.height = Math.round(b.ph / 7);
+    t.getContext("2d").drawImage(photo, 0, 0, t.width, t.height);
+    cx.imageSmoothingEnabled = true; cx.drawImage(t, b.x0, b.y0, b.pw, b.ph);
+  } else cx.drawImage(photo, b.x0, b.y0, b.pw, b.ph);
+  cx.strokeStyle = "#17150F"; cx.lineWidth = 1.5; cx.strokeRect(b.x0, b.y0, b.pw, b.ph);
+  return b;
 }
 function tile(mode) {
+  if (!photoReady) return;
   if (anim) cancelAnimationFrame(anim);
-  const R = RES[mode], box = drawPage(), base = cx.getImageData(0, 0, cv.width, cv.height);
-  const tw = box.pw / R.cols, th = box.ph / R.rows, total = R.n, t0 = performance.now(), dur = 1600;
+  const R = RES[mode], box = drawBase(mode), base = cx.getImageData(0, 0, cv.width, cv.height);
+  const tw = box.pw / R.cols, th = box.ph / R.rows, t0 = performance.now(), dur = 1800;
   $("#cap").textContent = R.cap;
   const step = now => {
-    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3), shown = Math.round(e * total);
-    cx.putImageData(base, 0, 0);
-    cx.lineWidth = 1;
-    cx.save(); cx.translate(cv.width / 2, cv.height / 2); cx.rotate(-0.025); cx.translate(-cv.width / 2, -cv.height / 2);
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3), shown = Math.round(e * R.n);
+    cx.putImageData(base, 0, 0); cx.lineWidth = 1;
     for (let i = 0; i < shown; i++) {
       const c = i % R.cols, r = Math.floor(i / R.cols), x = box.x0 + c * tw, y = box.y0 + r * th;
-      cx.fillStyle = "rgba(226,67,29,.13)"; cx.fillRect(x, y, tw, th);
-      cx.strokeStyle = "rgba(226,67,29,.55)"; cx.strokeRect(x + .5, y + .5, tw - 1, th - 1);
+      cx.fillStyle = "rgba(226,67,29,.16)"; cx.fillRect(x, y, tw, th);
+      cx.strokeStyle = "rgba(226,67,29,.6)"; cx.strokeRect(x + .5, y + .5, tw - 1, th - 1);
     }
-    cx.restore();
     $("#count").textContent = fmt(shown);
     if (k < 1) anim = requestAnimationFrame(step);
   };
   anim = requestAnimationFrame(step);
 }
-$$(".seg button").forEach(b => b.onclick = () => { $$(".seg button").forEach(x => x.classList.toggle("on", x === b)); tile(b.dataset.res); });
+$$(".stage .seg button").forEach(b => b.onclick = () => { $$(".stage .seg button").forEach(x => x.classList.toggle("on", x === b)); tile(b.dataset.res); });
 
 /* ---------- lanes ---------- */
-function countUp(el, to, ms) { const t0 = performance.now(); const f = n => { const k = Math.min(1, (n - t0) / ms); el.textContent = fmt(to * k); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
 function playLanes() {
   const lanes = $$("#lanes .lane");
   lanes.forEach(l => l.querySelectorAll(".step").forEach(s => s.classList.remove("on")));
@@ -247,14 +241,12 @@ function playDots() {
     }, 250 + i * 260));
   });
 }
-
-/* play each animation when it scrolls into view */
 const seen = new Set();
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting || seen.has(e.target.id)) return; seen.add(e.target.id);
-  ({page: () => tile("default"), lanes: playLanes, dots: playDots})[e.target.id]?.();
+  ({lanes: playLanes, dots: playDots})[e.target.id]?.();
 }), {threshold: .35});
-["#page", "#lanes", "#dots"].forEach(s => io.observe($(s)));
+["#lanes", "#dots"].forEach(s => io.observe($(s)));
 
 /* ---------- data ---------- */
 let D;
@@ -264,39 +256,57 @@ function table(sum, el) {
   const vs = Object.keys(D.versions).filter(v => sum[v]);
   const maxIn = Math.max(...vs.map(v => sum[v].input_tokens)), base = sum["v1-naive"];
   const pct = (v, k) => base && v !== "v1-naive" ? ` <span style="color:var(--good)">−${Math.round(100 - 100 * sum[v][k] / base[k])}%</span>` : "";
-  el.innerHTML = `<tr><th>Version</th><th>Correct</th><th>Input tokens / run</th><th>Photo tokens / run</th><th>Model calls / run</th><th>Follow-up (median)</th></tr>` +
+  el.innerHTML = `<tr><th>Version</th><th>Correct</th><th>Input tokens / run</th><th>Photo tokens / run</th><th>Model calls</th><th>Follow-up (median)</th></tr>` +
     vs.map(v => { const s = sum[v];
-      return `<tr class="${v === D.final ? "final" : ""}"><td><b>${D.versions[v].label}</b>${v === D.final ? '<span class="tag">final</span>' : ""}<div class="cap" style="margin:2px 0 0">${D.versions[v].about}</div></td>
+      return `<tr class="${v === D.final ? "final" : ""}"><td><b>${D.versions[v].label}</b>${v === D.final ? '<span class="tag2">final</span>' : ""}<div class="cap" style="margin:2px 0 0;max-width:26em">${D.versions[v].about}</div></td>
       <td class="n" style="color:${s.correct === s.questions ? "var(--good)" : "var(--bad)"}">${s.correct} / ${s.questions}</td>
       <td class="n">${fmt(s.input_tokens)}${pct(v, "input_tokens")}<div class="hb" style="width:${100 * s.input_tokens / maxIn}%"></div></td>
       <td class="n">${fmt(s.image_tokens)}${pct(v, "image_tokens")}<div class="hb p" style="width:${100 * s.image_tokens / maxIn}%"></div></td>
       <td class="n">${fmt(s.model_calls)}</td><td class="n">${s.followup_median_s != null ? s.followup_median_s.toFixed(1) : "–"} s</td></tr>`; }).join("");
 }
 function results() {
-  const s = D.summary, any = Object.values(s)[0];
-  if (any) $("#resultsSub").textContent = `${any.photos} real page photos × 2 questions, each version run ${any.runs} times. Per run, averaged over the runs. Every number comes from the saved eval results, the same runs that are in Sentry.`;
+  const s = D.summary, a = s["v1-naive"], b = s[D.final];
+  if (a) $("#resultsSub").textContent = `${a.photos} real page photos × 2 questions, each version run ${a.runs} times. Per run, averaged over the runs. Every number comes from the saved eval results, the same runs that are in Sentry.`;
+  if (a && b) {
+    const less = (x, y) => Math.round(100 - 100 * y / x), speed = Math.round(a.followup_median_s / b.followup_median_s);
+    const win = (v, cls, t, s2) => `<div class="win"><b class="${cls}">${v}</b><span>${t}</span><small>${s2}</small></div>`;
+    $("#wins").innerHTML = `<div class="wins">
+      ${win("−" + less(a.input_tokens, b.input_tokens) + "%", "", "input tokens per run", `${fmt(a.input_tokens)} → ${fmt(b.input_tokens)}`)}
+      ${win("−" + less(a.image_tokens, b.image_tokens) + "%", "", "photo tokens per run", `${fmt(a.image_tokens)} → ${fmt(b.image_tokens)}`)}
+      ${win(speed + "×", "", "faster follow-ups", `median ${a.followup_median_s.toFixed(1)} s → ${b.followup_median_s.toFixed(1)} s`)}
+      ${win(b.correct + "/" + b.questions, "ok", "answers correct", `same as V1 (${a.correct}/${a.questions})`)}</div>`;
+  }
   table(s, $("#tbl"));
-  if (D.holdout_summary && Object.keys(D.holdout_summary).length) {
-    const h = Object.values(D.holdout_summary)[0];
-    $("#holdout").innerHTML = `<h3 style="margin:36px 0 8px;font-size:1.5rem">Holdout: ${h.photos} photos it had never seen</h3><p class="sub" style="margin-bottom:18px">Answer keys written before the run. No prompt changes afterwards.</p><div class="card" style="overflow-x:auto"><table id="htbl"></table></div>`;
-    table(D.holdout_summary, $("#htbl"));
+  const h = D.holdout_summary || {}, h1 = h["v1-naive"], h4 = h["v4-final"], h5 = h[D.final];
+  if (h1 && h5) {
+    const less = (x, y) => Math.round(100 - 100 * y / x);
+    $("#holdout").innerHTML = `<h3 class="tbl-cap" style="margin-top:44px">Holdout: ${h1.photos} photos it had never seen</h3>
+      <p class="sub" style="margin-bottom:18px">Answer keys written before the run. This is where 68/68 stopped being perfect.</p>
+      <div class="holdout">
+        <div><h4>What happened</h4><p>V4 missed 5 answers: Gemini refused to transcribe printed pages (RECITATION). V5 re-reads those pages in its own words.</p></div>
+        <div><div class="v">V1 naive</div><div class="s good">${h1.correct}/${h1.questions}</div><div class="why">photo on every call</div></div>
+        ${h4 ? `<div><div class="v">V4</div><div class="s bad">${h4.correct}/${h4.questions}</div><div class="why">empty read, status ok</div></div>` : ""}
+        <div><div class="v">V5 final</div><div class="s good">${h5.correct}/${h5.questions}</div><div class="why">−${less(h1.input_tokens, h5.input_tokens)}% input tokens</div></div>
+      </div>`;
   }
 }
 
 /* ---------- replay ---------- */
 let cur = null, sel = {A: "v1-naive", B: "v4-final"}, rep = 0;
 function replay() {
-  $("#chips").innerHTML = D.photos.map(p => `<button class="${p.holdout ? "h" : ""}" data-id="${p.id}" title="${p.subject}">${p.id}</button>`).join("");
-  $$("#chips button").forEach(b => b.onclick = () => show(b.dataset.id));
-  const first = D.photos.find(p => p.id === "p04") || D.photos[0]; show(first.id);
+  const th = p => `<button class="th ${p.holdout ? "h" : ""}" data-id="${p.id}" title="${esc(p.subject)}"><img src="pages/${p.id}.jpg" alt="" loading="lazy"><span>${p.id}</span></button>`;
+  $("#mainThumbs").innerHTML = D.photos.filter(p => !p.holdout).map(th).join("");
+  $("#holdThumbs").innerHTML = D.photos.filter(p => p.holdout).map(th).join("");
+  $$(".th").forEach(b => b.onclick = () => show(b.dataset.id));
+  show((D.photos.find(p => p.id === "p04") || D.photos[0]).id);
 }
 function show(id) {
   cur = D.photos.find(p => p.id === id);
-  $$("#chips button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+  $$(".th").forEach(b => b.classList.toggle("on", b.dataset.id === id));
   const reps = Math.max(...Object.values(cur.runs).map(r => r.length)); if (rep >= reps) rep = 0;
-  $("#thumb").innerHTML = `<img src="pages/${id}.jpg" alt="Page ${id}" onerror="this.outerHTML='<div class=ph0>${id}<br>page photo</div>'">
-    <div class="cap">${cur.subject}${cur.holdout ? " · <b>holdout</b>" : ""}</div>
-    ${reps > 1 ? `<div style="margin-top:10px" class="seg">${[...Array(reps).keys()].map(i => `<button class="${i === rep ? "on" : ""}" data-rep="${i}">run ${i + 1}</button>`).join("")}</div>` : ""}`;
+  $("#thumb").innerHTML = `<img src="pages/${id}.jpg" alt="Page ${id}">
+    <div class="sub2"><b>${id}</b> · ${esc(cur.subject)}${cur.holdout ? '<span class="badge">holdout</span>' : ""}</div>
+    ${reps > 1 ? `<div class="seg">${[...Array(reps).keys()].map(i => `<button class="${i === rep ? "on" : ""}" data-rep="${i}">run ${i + 1}</button>`).join("")}</div>` : ""}`;
   $$("#thumb .seg button").forEach(b => b.onclick = () => { rep = +b.dataset.rep; show(id); });
   col("A"); col("B");
 }
@@ -306,14 +316,15 @@ function col(side) {
   const v = sel[side], turns = (cur.runs[v][rep] || cur.runs[v][0]) || [];
   const maxTok = Math.max(1, ...Object.values(cur.runs).flat(2).map(t => t.input + t.output));
   const el = $("#col" + side);
-  el.innerHTML = `<div class="head"><select>${vs.map(x => `<option value="${x}" ${x === v ? "selected" : ""}>${D.versions[x].label}</option>`).join("")}</select>
-    <span class="mono cap" style="margin:0">${fmt(turns.reduce((a, t) => a + t.input, 0))} input tok</span></div>` +
+  el.innerHTML = `<div class="pills">${vs.map(x => `<button class="pill ${x === D.final ? "fin" : ""} ${x === v ? "on" : ""}" data-v="${x}">${D.versions[x].label}</button>`).join("")}</div>
+    <div class="vabout">${D.versions[v].about}</div>
+    <div class="colhead"><span><b>${fmt(turns.reduce((a, t) => a + t.input, 0))}</b> input tokens</span><span><b>${fmt(turns.reduce((a, t) => a + t.image, 0))}</b> of them photo</span></div>` +
     turns.map((t, i) => `<div class="turn"><div class="q">Q${i + 1}. ${esc(cur.questions[i] || "")}</div>
       <div style="margin-bottom:8px">${t.error ? '<span class="verdict no">error</span>' : `<span class="verdict ${t.correct ? "ok" : "no"}">${t.correct ? "correct" : "wrong"}</span>`}</div>
       <div class="a">${tidy(esc(t.answer)).replace(/\*\*(.+?)\*\*/gs, "<b>$1</b>").replace(/^\s*[*-] /gm, "• ")}</div><button class="more">show full answer</button>
-      <div class="tokbar"><i style="width:${100 * t.image / maxTok}%;background:var(--photo)"></i><i style="width:${100 * (t.input - t.image) / maxTok}%;background:var(--text)"></i><i style="width:${100 * t.output / maxTok}%;background:#9b937f"></i></div>
+      <div class="tokbar"><i style="width:${100 * t.image / maxTok}%;background:var(--photo)"></i><i style="width:${100 * (t.input - t.image) / maxTok}%;background:var(--text-tok)"></i><i style="width:${100 * t.output / maxTok}%;background:#9b937f"></i></div>
       <div class="meta"><span>photo <b>${fmt(t.image)}</b></span><span>text <b>${fmt(t.input - t.image)}</b></span><span>out <b>${fmt(t.output)}</b></span><span>calls <b>${t.calls}</b></span><span><b>${t.seconds.toFixed(1)}</b> s</span>${t.retries ? `<span>retries <b>${t.retries}</b></span>` : ""}</div></div>`).join("");
-  el.querySelector("select").onchange = e => { sel[side] = e.target.value; col(side); };
+  el.querySelectorAll(".pill").forEach(b => b.onclick = () => { sel[side] = b.dataset.v; col(side); });
   el.querySelectorAll(".more").forEach(b => b.onclick = () => { const a = b.previousElementSibling; a.classList.toggle("open"); b.textContent = a.classList.contains("open") ? "show less" : "show full answer"; });
 }
 function tidy(s) {  // answers often use LaTeX ($20.11\text{ cm}$); show it as plain maths
