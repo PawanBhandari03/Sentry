@@ -9,8 +9,6 @@
   const p = page.getContext('2d');
   p.fillStyle = '#fffdf8'; p.fillRect(0, 0, W, H);
   p.strokeStyle = '#e9b8ab'; p.lineWidth = 3; p.beginPath(); p.moveTo(70, 0); p.lineTo(70, H); p.stroke();
-  p.strokeStyle = '#d6e0ee'; p.lineWidth = 1;
-  for (let y = 120; y < H; y += 34) { p.beginPath(); p.moveTo(0, y); p.lineTo(W, y); p.stroke(); }
   p.fillStyle = '#17150F';
   p.font = '700 40px Georgia, serif'; p.fillText('Chapter 4', 100, 70);
   p.font = 'italic 26px Georgia, serif'; p.fillStyle = '#6A6458'; p.fillText('Quadratic equations', 100, 104);
