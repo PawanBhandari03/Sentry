@@ -17,11 +17,15 @@ a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
 em{font-style:italic;color:var(--photo)}.mono{font-family:var(--mono)}
 .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.nav{position:sticky;top:14px;z-index:50;display:flex;align-items:center;justify-content:space-between;margin:16px 0 0;padding:9px 10px 9px 20px;
+  background:rgba(251,248,242,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink)}
+.navwrap{position:sticky;top:0;z-index:50}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.25rem;text-decoration:none}
 .logo i{display:grid;grid-template-columns:repeat(3,7px);grid-template-rows:repeat(3,7px);gap:2px}
 .logo i b{background:var(--ink);border-radius:1px}.logo i b:nth-child(2),.logo i b:nth-child(6),.logo i b:nth-child(7){background:var(--photo)}
-.nav nav{display:flex;gap:24px;align-items:center;font-size:.92rem}.nav nav a{text-decoration:none;color:var(--muted)}.nav nav a:hover{color:var(--ink)}
+.nav nav{display:flex;gap:4px;align-items:center;font-size:.9rem}
+.nav nav a{text-decoration:none;color:#3d392f;padding:8px 14px;border-radius:999px;font-weight:500}.nav nav a:hover{background:var(--soft);color:var(--ink)}
+.nav nav a.cta-nav{background:var(--photo);color:#fff;border:1.5px solid var(--ink);margin-left:8px;font-weight:600;padding:8px 18px}.nav nav a.cta-nav:hover{background:#c9370f}
 .btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;font-family:var(--sans);transition:transform .15s}
 .btn:hover{transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--ink)}.btn.small{padding:7px 15px;font-size:.84rem}
 .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:40px 0 80px}
@@ -34,7 +38,7 @@ em{font-style:italic;color:var(--photo)}.mono{font-family:var(--mono)}
 .seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
 .seg button{font-family:var(--mono);font-size:.78rem;padding:8px 14px;border:0;background:transparent;cursor:pointer;color:var(--ink)}.seg button.on{background:var(--ink);color:var(--paper)}
 .cap{font-size:.8rem;color:var(--muted);margin-top:10px}
-section{padding:72px 0;border-top:1px solid var(--line)}
+section{padding:72px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
 section h2{font-size:clamp(1.9rem,3.4vw,2.8rem);margin:10px 0 14px;max-width:19em}
 section p.sub{color:#3d392f;max-width:42em;font-size:1.05rem;margin:0 0 34px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px}
@@ -63,7 +67,7 @@ tr.final td{background:#fff}.tag{font-family:var(--mono);font-size:.7rem;padding
 .chips button{font-family:var(--mono);font-size:.78rem;border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:6px 12px;cursor:pointer}
 .chips button.on{background:var(--ink);color:var(--paper)}.chips button.h{border-style:dashed}
 .cols{display:grid;grid-template-columns:240px 1fr 1fr;gap:18px;align-items:start}
-.thumb{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.thumb{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;position:sticky;top:90px}
 .thumb img{width:100%;border-radius:8px;display:block}.thumb .ph0{aspect-ratio:3/4;border-radius:8px;background:repeating-linear-gradient(0deg,#fff 0 14px,var(--soft) 14px 16px);display:grid;place-items:center;font-family:var(--mono);font-size:.75rem;color:var(--muted);text-align:center;padding:10px}
 .col .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
 select{font-family:var(--mono);font-size:.82rem;padding:7px 10px;border:1.5px solid var(--ink);border-radius:8px;background:#fff}
@@ -75,16 +79,18 @@ select{font-family:var(--mono);font-size:.82rem;padding:7px 10px;border:1.5px so
 .meta{display:flex;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:.74rem;color:var(--muted)}.meta b{color:var(--ink)}
 .legend{display:flex;gap:16px;font-size:.8rem;color:var(--muted);margin:-14px 0 22px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);font-size:.88rem}
-@media(max-width:900px){.hero,.dots{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.lane{grid-template-columns:1fr}.total{text-align:left}.nav nav a:not(.btn){display:none}}
+@media(max-width:900px){.hero,.dots{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.lane{grid-template-columns:1fr}.total{text-align:left}.nav nav a:not(.cta-nav):not(.home){display:none}.nav{border-radius:18px}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap navwrap">
   <header class="nav">
-    <a class="logo" href="#"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>SnapSensei</a>
-    <nav><a href="#paid">The idea</a><a href="#results">Results</a><a href="#replay">Replay</a>
-      <a href="https://github.com/PawanBhandari03/Sentry">Code</a><a class="btn small" href="https://dev.to/pawan003">Read the write-up</a></nav>
+    <a class="logo" href="../"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>SnapSensei</a>
+    <nav><a class="home" href="../">&larr; Home</a><a href="#paid">Where it&rsquo;s paid</a><a href="#results">The numbers</a><a href="#replay">Replays</a>
+      <a class="cta-nav" href="../app">Try it live &rarr;</a></nav>
   </header>
+</div>
+<div class="wrap">
 
   <div class="hero">
     <div>
@@ -107,7 +113,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);f
 <section id="paid"><div class="wrap">
   <div class="eyebrow">01 · Where the photo gets paid for</div>
   <h2>One question, three model calls, three copies of the photo.</h2>
-  <p class="sub">The trace showed every <span class="mono">gen_ai.chat</span> span in V1 carrying the full photo: the agent call, the <span class="mono">read_page</span> tool, and the answer call. A follow-up question sent it twice more: once from history, once new. V4 reads it once.</p>
+  <p class="sub">The trace showed every <span class="mono">gen_ai.chat</span> span in V1 carrying the full photo: the agent call, the <span class="mono">read_page</span> tool, and the answer call. A follow-up question sent it twice more: once from history, once new. The final version reads it once.</p>
   <div class="card lanes" id="lanes">
     <div class="lane"><div class="name">V1 naive<small>photo on every call</small></div>
       <div class="steps">
@@ -118,7 +124,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);f
         <div class="step">answer call<br><span class="ph y">photo ×2 · 2,204</span></div>
       </div>
       <div class="total"><b id="t1">0</b><span>photo tokens, 2 questions</span></div></div>
-    <div class="lane"><div class="name">V4 final<small>read once, full quality</small></div>
+    <div class="lane"><div class="name">V5 final<small>read once, full quality</small></div>
       <div class="steps">
         <div class="step">agent call<br><span class="ph n">text only</span></div>
         <div class="step">read_page<br><span class="ph y">photo 1,102 · once</span></div>
@@ -304,11 +310,16 @@ function col(side) {
     <span class="mono cap" style="margin:0">${fmt(turns.reduce((a, t) => a + t.input, 0))} input tok</span></div>` +
     turns.map((t, i) => `<div class="turn"><div class="q">Q${i + 1}. ${esc(cur.questions[i] || "")}</div>
       <div style="margin-bottom:8px">${t.error ? '<span class="verdict no">error</span>' : `<span class="verdict ${t.correct ? "ok" : "no"}">${t.correct ? "correct" : "wrong"}</span>`}</div>
-      <div class="a">${esc(t.answer).replace(/\*\*(.+?)\*\*/gs, "<b>$1</b>").replace(/^\s*[*-] /gm, "• ")}</div><button class="more">show full answer</button>
+      <div class="a">${tidy(esc(t.answer)).replace(/\*\*(.+?)\*\*/gs, "<b>$1</b>").replace(/^\s*[*-] /gm, "• ")}</div><button class="more">show full answer</button>
       <div class="tokbar"><i style="width:${100 * t.image / maxTok}%;background:var(--photo)"></i><i style="width:${100 * (t.input - t.image) / maxTok}%;background:var(--text)"></i><i style="width:${100 * t.output / maxTok}%;background:#9b937f"></i></div>
       <div class="meta"><span>photo <b>${fmt(t.image)}</b></span><span>text <b>${fmt(t.input - t.image)}</b></span><span>out <b>${fmt(t.output)}</b></span><span>calls <b>${t.calls}</b></span><span><b>${t.seconds.toFixed(1)}</b> s</span>${t.retries ? `<span>retries <b>${t.retries}</b></span>` : ""}</div></div>`).join("");
   el.querySelector("select").onchange = e => { sel[side] = e.target.value; col(side); };
   el.querySelectorAll(".more").forEach(b => b.onclick = () => { const a = b.previousElementSibling; a.classList.toggle("open"); b.textContent = a.classList.contains("open") ? "show less" : "show full answer"; });
+}
+function tidy(s) {  // answers often use LaTeX ($20.11\text{ cm}$); show it as plain maths
+  return s.replace(/\\left|\\right/g, "").replace(/\\text\{([^}]*)\}/g, "$1").replace(/\\sqrt\{([^}]*)\}/g, "√($1)").replace(/\\approx/g, "≈").replace(/\\times/g, "×")
+    .replace(/\\cdot/g, "·").replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, "($1)/($2)").replace(/\\pi/g, "π").replace(/\\%/g, "%").replace(/\\le/g, "≤").replace(/\\ge/g, "≥")
+    .replace(/\^\{([^}]*)\}/g, "^$1").replace(/\$\$?/g, "").replace(/\\,/g, " ").replace(/\\[()\[\]]/g, "");
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])); }
 </script>

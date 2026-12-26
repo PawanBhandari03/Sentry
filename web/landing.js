@@ -63,23 +63,42 @@
   setInterval(() => { if (auto) setMode(mode === 'def' ? 'low' : 'def'); }, 3800);
   headEl.textContent = '1,102';
 
-  // results (computed from the real evaluation run)
+  // results: read from the saved evaluation runs (the same data as the replay site)
   const box = document.getElementById('cmp');
-  fetch('/api/summary').then(r => r.json()).then(d => {
-    if (!d.ready || !d.versions['v1-naive'] || !d.versions['v5-fallback']) {
-      box.innerHTML = '<div class="empty"><b>The evaluation run has not been done yet.</b><br>This table fills itself from <span class="mono">runs/final.json</span> once the same photos and questions have been run through both versions.</div>';
-      return;
-    }
-    const a = d.versions['v1-naive'], b = d.versions['v5-fallback'];
-    const pct = (x, y) => { const v = (y - x) / x * 100; return (v > 0 ? '+' : '') + v.toFixed(0) + '%'; };
-    const cls = (x, y, lowerIsBetter = true) => ((y < x) === lowerIsBetter ? '' : ' bad');
-    const col = (t, tag, o, base, after) => `<div class="col ${after ? 'after' : ''}"><h3>${t}</h3><div class="tag">${tag}</div>
-      ${row('Answers correct', (o.accuracy * 100).toFixed(0) + '%', after ? `${((o.accuracy - base.accuracy) * 100 >= 0 ? '+' : '')}${((o.accuracy - base.accuracy) * 100).toFixed(0)} pts` : '', after && o.accuracy < base.accuracy)}
-      ${row('Input tokens', fmt(o.input_tokens), after ? pct(base.input_tokens, o.input_tokens) : '', false)}
-      ${row('of which image', fmt(o.image_tokens), after ? pct(base.image_tokens, o.image_tokens) : '', false)}
-      ${row('Total time', o.seconds + ' s', after ? pct(base.seconds, o.seconds) : '', after && o.seconds > base.seconds)}
-      ${row('Model calls', fmt(o.model_calls), after ? pct(base.model_calls, o.model_calls) : '', false)}</div>`;
-    const row = (k, v, dlt, bad) => `<div class="metric"><span>${k}</span><b>${v}${dlt ? `<span class="delta${bad ? ' bad' : ''}">${dlt}</span>` : ''}</b></div>`;
-    box.innerHTML = `<div class="cmp">${col('V1 naive', `${a.photos} photos, ${a.turns} questions, avg of ${a.runs} runs`, a, a, false)}${col('V5 final', `${b.photos} photos, ${b.turns} questions, avg of ${b.runs} runs`, b, a, true)}</div>`;
-  }).catch(() => { box.innerHTML = '<div class="empty">Results unavailable (server not reachable).</div>'; });
+  fetch('/replay/data.json').then(r => r.json()).then(D => {
+    const fin = D.final || 'v5-fallback', a = D.summary['v1-naive'], b = D.summary[fin];
+    if (!a || !b) throw new Error('no data');
+    const less = (x, y) => Math.round(100 - 100 * y / x);
+    const speed = Math.round(a.followup_median_s / b.followup_median_s);
+    const h = D.holdout_summary || {}, h1 = h['v1-naive'], h4 = h['v4-final'], h5 = h[fin];
+    const win = (v, cls, t, s2) => `<div class="win"><b class="${cls}" data-to="${v}">${v}</b><span>${t}</span><small>${s2}</small></div>`;
+    const bar = (k, sub, x, y, fmtv, good) => {
+      const mx = Math.max(x, y);
+      return `<div class="brow"><div class="k">${k}<small>${sub}</small></div><div class="pair">
+        <div class="pr"><span class="lab">V1</span><div class="track"><div class="fill v1" data-w="${100 * x / mx}">${fmtv(x)}</div></div></div>
+        <div class="pr"><span class="lab">V5</span><div class="track"><div class="fill v5${good ? ' good' : ''}" data-w="${100 * y / mx}">${fmtv(y)}</div></div></div></div></div>`;
+    };
+    box.innerHTML = `<div class="wins">
+        ${win('−' + less(a.input_tokens, b.input_tokens) + '%', 'acc', 'input tokens per run', `${fmt(a.input_tokens)} → ${fmt(b.input_tokens)}`)}
+        ${win('−' + less(a.image_tokens, b.image_tokens) + '%', 'acc', 'photo tokens per run', `${fmt(a.image_tokens)} → ${fmt(b.image_tokens)}`)}
+        ${win(speed + '×', 'acc', 'faster follow-ups', `median ${a.followup_median_s.toFixed(1)} s → ${b.followup_median_s.toFixed(1)} s`)}
+        ${win(b.correct + '/' + b.questions, 'ok', 'answers correct', `same as V1 (${a.correct}/${a.questions})`)}
+      </div>
+      <div class="bars"><div class="head"><h3>V1 naive vs V5 final</h3><span class="tag">per run · ${b.photos} photos × 2 questions · averaged over ${b.runs} runs</span></div>
+        ${bar('Input tokens', 'everything sent to Gemini', a.input_tokens, b.input_tokens, fmt)}
+        ${bar('Photo tokens', 'the photo’s share of it', a.image_tokens, b.image_tokens, fmt)}
+        ${bar('Follow-up time', 'median, 2nd question', a.followup_median_s, b.followup_median_s, v => v.toFixed(1) + ' s')}
+        ${bar('Model calls', 'per run of 34 questions', a.model_calls, b.model_calls, fmt)}
+        ${bar('Answers correct', 'string-checked against the page', a.correct, b.correct, v => v + '/' + a.questions, true)}
+      </div>
+      ${h1 && h5 ? `<div class="holdout">
+        <div><h4>10 photos it had never seen</h4><p>Answer keys written before the run. Caught a failure 68/68 had hidden.</p></div>
+        <div><div class="v">V1 naive</div><div class="s good">${h1.correct}/${h1.questions}</div><div class="why">photo on every call</div></div>
+        ${h4 ? `<div><div class="v">V4</div><div class="s bad">${h4.correct}/${h4.questions}</div><div class="why">Gemini refused to transcribe (RECITATION)</div></div>` : ''}
+        <div><div class="v">V5 final</div><div class="s good">${h5.correct}/${h5.questions}</div><div class="why">re-reads in its own words · −${less(h1.input_tokens, h5.input_tokens)}% tokens</div></div>
+      </div>` : ''}`;
+    const go = () => box.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%');
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { go(); io.disconnect(); } }, { threshold: .25 });
+    io.observe(box);
+  }).catch(() => { box.innerHTML = '<div class="empty">Results unavailable.</div>'; });
 })();
