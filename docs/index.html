@@ -143,7 +143,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);f
 
 <section id="results"><div class="wrap">
   <div class="eyebrow">03 · Same photos, same questions</div>
-  <h2>Five versions, measured.</h2>
+  <h2>Every version, measured.</h2>
   <p class="sub" id="resultsSub">Per run, averaged over repeated runs. Every number comes from the saved eval results, the same runs that are in Sentry.</p>
   <div class="card" style="overflow-x:auto"><table id="tbl"></table></div>
   <div id="holdout"></div>
@@ -252,7 +252,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 
 /* ---------- data ---------- */
 let D;
-fetch("data.json").then(r => r.json()).then(d => { D = d; $("#model").textContent = d.model; results(); replay(); });
+fetch("data.json").then(r => r.json()).then(d => { D = d; D.final = D.final || "v4-final"; sel.B = D.final; $("#model").textContent = d.model; results(); replay(); });
 
 function table(sum, el) {
   const vs = Object.keys(D.versions).filter(v => sum[v]);
@@ -260,11 +260,11 @@ function table(sum, el) {
   const pct = (v, k) => base && v !== "v1-naive" ? ` <span style="color:var(--good)">−${Math.round(100 - 100 * sum[v][k] / base[k])}%</span>` : "";
   el.innerHTML = `<tr><th>Version</th><th>Correct</th><th>Input tokens / run</th><th>Photo tokens / run</th><th>Model calls / run</th><th>Follow-up (median)</th></tr>` +
     vs.map(v => { const s = sum[v];
-      return `<tr class="${v === "v4-final" ? "final" : ""}"><td><b>${D.versions[v].label}</b>${v === "v4-final" ? '<span class="tag">final</span>' : ""}<div class="cap" style="margin:2px 0 0">${D.versions[v].about}</div></td>
+      return `<tr class="${v === D.final ? "final" : ""}"><td><b>${D.versions[v].label}</b>${v === D.final ? '<span class="tag">final</span>' : ""}<div class="cap" style="margin:2px 0 0">${D.versions[v].about}</div></td>
       <td class="n" style="color:${s.correct === s.questions ? "var(--good)" : "var(--bad)"}">${s.correct} / ${s.questions}</td>
       <td class="n">${fmt(s.input_tokens)}${pct(v, "input_tokens")}<div class="hb" style="width:${100 * s.input_tokens / maxIn}%"></div></td>
       <td class="n">${fmt(s.image_tokens)}${pct(v, "image_tokens")}<div class="hb p" style="width:${100 * s.image_tokens / maxIn}%"></div></td>
-      <td class="n">${fmt(s.model_calls)}</td><td class="n">${s.followup_median_s ?? "–"} s</td></tr>`; }).join("");
+      <td class="n">${fmt(s.model_calls)}</td><td class="n">${s.followup_median_s != null ? s.followup_median_s.toFixed(1) : "–"} s</td></tr>`; }).join("");
 }
 function results() {
   const s = D.summary, any = Object.values(s)[0];

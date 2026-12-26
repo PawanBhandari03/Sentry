@@ -24,13 +24,13 @@ from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from snapsensei.agent import V1, V4, Session, SnapSensei, init_sentry
+from snapsensei.agent import V1, V5, Session, SnapSensei, init_sentry
 
 ROOT = Path(__file__).parent
 WEB = ROOT / "web"
 DOCS = ROOT / "docs"
 RESULTS = ROOT / "runs" / "final.json"  # final eval (local only; the hosted app reads docs/data.json)
-VERSIONS = {"v1": V1, "v2": V4}  # "v2" in the UI = final optimized agent (v4-final)
+VERSIONS = {"v1": V1, "v2": V5}  # "v2" in the UI = final optimized agent (v5-fallback)
 
 PUBLIC = bool(os.environ.get("PORT")) or os.environ.get("SNAPSENSEI_PUBLIC") == "1"
 MAX_BYTES = (10 if PUBLIC else 25) * 1024 * 1024

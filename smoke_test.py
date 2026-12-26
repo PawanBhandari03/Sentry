@@ -7,7 +7,7 @@ import sys
 import sentry_sdk
 from PIL import Image, ImageDraw, ImageFont
 
-from snapsensei.agent import V1, V2, Session, SnapSensei, init_sentry
+from snapsensei.agent import V1, V5, Session, SnapSensei, init_sentry
 
 
 def stand_in_page() -> bytes:
@@ -31,7 +31,7 @@ def stand_in_page() -> bytes:
 
 if __name__ == "__main__":
     which = (sys.argv[1] if len(sys.argv) > 1 else "v1").lower()
-    cfg = V1 if which == "v1" else V2
+    cfg = V1 if which == "v1" else V5
     init_sentry(environment="smoke-test")
     agent = SnapSensei(cfg)
     s = Session(cfg=cfg)

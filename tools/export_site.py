@@ -18,8 +18,10 @@ VERSIONS = {
     "v1-low":       ("V1 low", "Same as V1, photo sent at media_resolution LOW."),
     "v2-optimized": ("V2", "Read the photo once at LOW into notes; follow-ups use the notes."),
     "v3-fixed":     ("V3", "V2 with a thorough reading prompt."),
-    "v4-final":     ("V4 final", "Read the photo once at full quality into detailed notes; follow-ups text-only."),
+    "v4-final":     ("V4", "Read the photo once at full quality into detailed notes; follow-ups text-only."),
+    "v5-fallback":  ("V5", "V4, plus: if Gemini refuses to transcribe the page (RECITATION), re-read it in its own words."),
 }
+FINAL = "v5-fallback"
 
 
 def num(x, f=int):
@@ -99,7 +101,7 @@ def conversations(rows, ks, holdout):
 
 def main():
     data = {"model": "gemini-3.5-flash-lite",
-            "versions": {v: {"label": a, "about": b} for v, (a, b) in VERSIONS.items()}}
+            "versions": {v: {"label": a, "about": b} for v, (a, b) in VERSIONS.items()}, "final": FINAL}
     rows, ks = load("runs/final.json", "eval/answer_keys.json")
     data["summary"] = summarise(rows)
     photos = conversations(rows, ks, False)

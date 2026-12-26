@@ -66,11 +66,11 @@
   // results (computed from the real evaluation run)
   const box = document.getElementById('cmp');
   fetch('/api/summary').then(r => r.json()).then(d => {
-    if (!d.ready || !d.versions['v1-naive'] || !d.versions['v4-final']) {
+    if (!d.ready || !d.versions['v1-naive'] || !d.versions['v5-fallback']) {
       box.innerHTML = '<div class="empty"><b>The evaluation run has not been done yet.</b><br>This table fills itself from <span class="mono">runs/final.json</span> once the same photos and questions have been run through both versions.</div>';
       return;
     }
-    const a = d.versions['v1-naive'], b = d.versions['v4-final'];
+    const a = d.versions['v1-naive'], b = d.versions['v5-fallback'];
     const pct = (x, y) => { const v = (y - x) / x * 100; return (v > 0 ? '+' : '') + v.toFixed(0) + '%'; };
     const cls = (x, y, lowerIsBetter = true) => ((y < x) === lowerIsBetter ? '' : ' bad');
     const col = (t, tag, o, base, after) => `<div class="col ${after ? 'after' : ''}"><h3>${t}</h3><div class="tag">${tag}</div>
@@ -80,6 +80,6 @@
       ${row('Total time', o.seconds + ' s', after ? pct(base.seconds, o.seconds) : '', after && o.seconds > base.seconds)}
       ${row('Model calls', fmt(o.model_calls), after ? pct(base.model_calls, o.model_calls) : '', false)}</div>`;
     const row = (k, v, dlt, bad) => `<div class="metric"><span>${k}</span><b>${v}${dlt ? `<span class="delta${bad ? ' bad' : ''}">${dlt}</span>` : ''}</b></div>`;
-    box.innerHTML = `<div class="cmp">${col('V1 naive', `${a.photos} photos, ${a.turns} questions, avg of ${a.runs} runs`, a, a, false)}${col('V4 final', `${b.photos} photos, ${b.turns} questions, avg of ${b.runs} runs`, b, a, true)}</div>`;
+    box.innerHTML = `<div class="cmp">${col('V1 naive', `${a.photos} photos, ${a.turns} questions, avg of ${a.runs} runs`, a, a, false)}${col('V5 final', `${b.photos} photos, ${b.turns} questions, avg of ${b.runs} runs`, b, a, true)}</div>`;
   }).catch(() => { box.innerHTML = '<div class="empty">Results unavailable (server not reachable).</div>'; });
 })();
