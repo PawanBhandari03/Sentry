@@ -6,6 +6,7 @@ A homework tutor agent that reads a photo of a textbook page or a notebook, answ
 
 ![Python](https://img.shields.io/badge/python-3.11-blue) ![Gemini](https://img.shields.io/badge/model-gemini--3.5--flash--lite-orange) ![Sentry](https://img.shields.io/badge/traced%20with-Sentry-362D59) ![DEV challenge](https://img.shields.io/badge/DEV%20x%20Sentry-%23sentrychallenge-black)
 
+- Demo video (1:52): https://youtu.be/MOG-5xMJauQ
 - Live demo: https://snapsensei.onrender.com (free trial, or paste your own Gemini key)
 - Replay every real run side by side: https://snapsensei.onrender.com/replay/
 - Built for the [DEV x Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)
