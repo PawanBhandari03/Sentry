@@ -1,10 +1,29 @@
 # SnapSensei
 
-A homework tutor agent that reads a photo of a textbook page or notebook, answers questions about it, and quizzes you. Every model call, tool call and token is traced with **Sentry Agent Tracing**.
+**What does a photo cost inside an AI agent? Measured with Sentry.**
 
-It was built to answer one question: **what does a photo cost inside an agent loop?** A phone photo of a page costs about 1,100 input tokens on Gemini. A naive agent pays that again on every model call in the conversation.
+A homework tutor agent that reads a photo of a textbook page or a notebook, answers questions about it and quizzes you. Every model call, tool call and token is traced with **Sentry Agent Tracing**, and that trace is how the agent got **67% cheaper, 15x faster on follow-ups and just as accurate**.
 
-Built for the [DEV × Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02).
+![Python](https://img.shields.io/badge/python-3.11-blue) ![Gemini](https://img.shields.io/badge/model-gemini--3.5--flash--lite-orange) ![Sentry](https://img.shields.io/badge/traced%20with-Sentry-362D59) ![DEV challenge](https://img.shields.io/badge/DEV%20x%20Sentry-%23sentrychallenge-black)
+
+- Live demo: <RENDER_URL> (free trial, or paste your own Gemini key)
+- Replay every real run side by side: <RENDER_URL>/replay/
+- Built for the [DEV x Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)
+
+## The idea
+
+A phone photo of one page costs about **1,100 input tokens** on Gemini. A naive agent attaches the photo to every model call, so it pays that bill again and again. Sentry made the bill visible, one span at a time, and the versions below are what I changed because of what it showed.
+
+```mermaid
+flowchart LR
+    Q([Student question]) --> A["invoke_agent SnapSensei<br/>(one trace per question)"]
+    A --> C1["chat: model decides"]
+    C1 --> T["execute_tool read_page<br/>photo read once into notes"]
+    T --> C2["chat: answer from notes<br/>(text only)"]
+    C2 --> R([Answer])
+    A -. grouped by session .-> S[(Sentry Conversation)]
+    T -. snapsensei.read_fallback .-> D[[Sentry dashboard]]
+```
 
 ## Versions compared
 
@@ -17,16 +36,43 @@ Built for the [DEV × Sentry Agent Tracing Challenge](https://dev.to/challenges/
 | `v4-final` | Read once at **default** resolution with the thorough prompt; follow-ups are text-only |
 | `v5-fallback` | V4, plus: if Gemini refuses to transcribe the page (`finish_reason: RECITATION`, empty text), `read_page` re-reads it in its own words and records `snapsensei.read_fallback` on the tool span. **This is the app's Optimized mode.** |
 
+```mermaid
+flowchart LR
+    V1["V1 naive<br/>photo on every call<br/>68/68"] --> V2["V2 low-res read once<br/>63/68, side box lost"]
+    V2 --> V3["V3 fixed prompt<br/>67/68"]
+    V3 --> V4["V4 full quality<br/>68/68, but 35/40 on unseen pages"]
+    V4 --> V5["V5 RECITATION fallback<br/>68/68 and 39/40"]
+```
+
+### What V5 does when Gemini refuses to copy a page
+
+```mermaid
+sequenceDiagram
+    participant U as Student
+    participant A as Agent
+    participant G as Gemini
+    participant S as Sentry
+    U->>A: photo + question
+    A->>G: read_page (transcribe everything)
+    G-->>A: status ok, empty text, finish_reason RECITATION
+    A->>S: chat span shows the empty read
+    A->>G: read the page again in your own words
+    G-->>A: notes
+    A->>S: tool span, snapsensei.read_fallback
+    A->>G: answer from notes (text only)
+    G-->>U: answer
+```
+
 ## Results
 
-17 page photos × 2 questions, each version run twice, per run:
+17 page photos x 2 questions, each version run twice, per run:
 
 | Version | Correct | Input tokens | Photo tokens | Follow-up (median) |
 |---|---|---|---|---|
 | V1 naive | 68/68 | 179,688 | 133,240 | 13.5 s |
-| V5 final | 68/68 | 59,226 (−67%) | 18,717 (−86%) | 0.9 s |
+| V5 final | 68/68 | 59,226 (-67%) | 18,717 (-86%) | 0.9 s |
 
-Holdout, 10 photos the agent had never seen: V1 39/40, V4 35/40 (all 5 misses were RECITATION refusals), V5 39/40. Every run, side by side: [replay site](https://pawanbhandari03.github.io/Sentry/).
+Holdout, 10 photos the agent had never seen: V1 39/40, V4 35/40 (all 5 misses were RECITATION refusals), V5 39/40. Every run is on the replay site (`/replay/` of the live demo).
 
 The configs are in `snapsensei/agent.py`.
 
@@ -38,6 +84,19 @@ The configs are in `snapsensei/agent.py`.
 - `set_conversation_id(...)` groups a whole homework session in Sentry's **Conversations** view.
 - Custom attributes: `snapsensei.config`, `snapsensei.media_resolution`, `snapsensei.photo_input` and `snapsensei.text_input` (photo and text input tokens), `snapsensei.model_calls`, `snapsensei.turn_index`, `snapsensei.read_fallback`. These names avoid the word "token" on purpose: Sentry's default data scrubber drops any attribute whose key contains it.
 - Image parts appear in Sentry as `[redacted content of type "image/jpeg"]`.
+
+```mermaid
+flowchart TB
+    subgraph Spans
+      IA[gen_ai.invoke_agent] --> CH[gen_ai.chat x N]
+      IA --> TL[gen_ai.execute_tool]
+    end
+    CH --> AT["snapsensei.photo_input / text_input"]
+    TL --> FB[snapsensei.read_fallback]
+    Spans --> CV[Conversation view]
+    AT --> DB[Dashboard: input tokens, photo tokens, calls, cost by version]
+    FB --> DB
+```
 
 ## Run it
 
@@ -70,7 +129,7 @@ server.py             FastAPI backend for the web app
 web/                  home page + dashboard (HTML/CSS/JS)
 run_eval.py           same photos + same questions through each version
 tools/export_site.py  exports saved runs to docs/ (the replay site)
-docs/                 static replay site, also served at /replay
+docs/                 static replay site, also served at /replay/
 render.yaml           one-click Render deploy (free trial + bring-your-own Gemini key)
 smoke_test.py         3-turn test on a generated page
 eval/answer_keys.json questions and expected facts per photo
